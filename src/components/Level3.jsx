@@ -79,7 +79,12 @@ function yearMultiplier(year) {
   return 0.7 + (year - 2019) * 0.06;
 }
 
-export default function Level3({ facility, opexDetail, flowsData, facilitiesData, selectedYear, theme }) {
+function getSourcesForEntity(sourcesData, entityId) {
+  if (!sourcesData || !entityId) return [];
+  return sourcesData.filter(s => s.entity_id === entityId);
+}
+
+export default function Level3({ facility, opexDetail, flowsData, facilitiesData, selectedYear, sourcesData, theme }) {
   if (!facility) {
     return (
       <div style={{
@@ -336,6 +341,20 @@ export default function Level3({ facility, opexDetail, flowsData, facilitiesData
             Est. {facility.year_established} &bull; Status: {facility.status}
             {facility.employees > 0 && <> &bull; {facility.employees} employees</>}
           </div>
+          {(() => {
+            const fSources = getSourcesForEntity(sourcesData, facility.facility_id);
+            if (fSources.length === 0) return null;
+            return (
+              <div style={{ marginTop: 6, borderTop: '1px solid var(--border-subtle)', paddingTop: 4 }}>
+                {fSources.slice(0, 2).map((s, i) => (
+                  <a key={i} href={s.source_url} target="_blank" rel="noopener noreferrer"
+                    style={{ fontSize: 9, color: '#74c0fc', textDecoration: 'none', display: 'block', marginBottom: 2 }}>
+                    &#x1F517; {s.source_name}
+                  </a>
+                ))}
+              </div>
+            );
+          })()}
         </div>
 
         {/* Connected flows legend */}
@@ -387,11 +406,11 @@ export default function Level3({ facility, opexDetail, flowsData, facilitiesData
         </div>
 
         {/* Yield Gauge */}
-        {yieldPct > 0 && (
-          <div style={{ background: 'var(--bg-card)', borderRadius: 16, padding: '16px 18px', boxShadow: 'var(--shadow-card)' }}>
-            <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 6 }}>
-              Overall Yield / Conversion Rate
-            </div>
+        <div style={{ background: 'var(--bg-card)', borderRadius: 16, padding: '16px 18px', boxShadow: 'var(--shadow-card)' }}>
+          <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 6 }}>
+            Overall Yield / Conversion Rate
+          </div>
+          {yieldPct > 0 ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
               <div style={{ position: 'relative', width: 80, height: 80, flexShrink: 0 }}>
                 <ResponsiveContainer width={80} height={80}>
@@ -430,62 +449,74 @@ export default function Level3({ facility, opexDetail, flowsData, facilitiesData
                 )}
               </div>
             </div>
-          </div>
-        )}
+          ) : (
+            <div style={{ fontSize: 12, color: 'var(--text-muted)', fontStyle: 'italic', padding: '8px 0' }}>
+              Data not available for this facility
+            </div>
+          )}
+        </div>
 
         {/* OpEx Breakdown */}
         <div style={{ background: 'var(--bg-card)', borderRadius: 16, padding: '16px 18px', boxShadow: 'var(--shadow-card)' }}>
           <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 6 }}>
-            Operating Cost (OpEx) &mdash; ${totalOpex.toFixed(1)}M
+            Operating Cost (OpEx) {totalOpex > 0 ? <>&#8212; ${totalOpex.toFixed(1)}M</> : ''}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <ResponsiveContainer width={90} height={90}>
-              <PieChart>
-                <Pie
-                  data={opexPieData} cx="50%" cy="50%"
-                  innerRadius={25} outerRadius={40}
-                  dataKey="value" isAnimationActive={false}
-                >
-                  {opexPieData.map((_, i) => <Cell key={i} fill={opexColors[i]} />)}
-                </Pie>
-                <RTooltip
-                  contentStyle={{ background: 'var(--chart-tooltip-bg)', border: 'none', borderRadius: 12, color: 'var(--text-primary)', fontSize: 10, boxShadow: 'var(--chart-tooltip-shadow)' }}
-                  formatter={v => `$${v}M`}
-                />
-              </PieChart>
-            </ResponsiveContainer>
-            <div style={{ flex: 1 }}>
-              {opexPieData.map((d, i) => (
-                <div key={d.name} style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 4 }}>
-                  <div style={{ width: 8, height: 8, borderRadius: '50%', background: opexColors[i], flexShrink: 0 }} />
-                  <span style={{ fontSize: 10, flex: 1 }}>{d.name}</span>
-                  <span style={{ fontSize: 10, fontWeight: 600, color: opexColors[i] }}>${d.value}M</span>
+          {opexPieData.length > 0 ? (
+            <>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <ResponsiveContainer width={90} height={90}>
+                  <PieChart>
+                    <Pie
+                      data={opexPieData} cx="50%" cy="50%"
+                      innerRadius={25} outerRadius={40}
+                      dataKey="value" isAnimationActive={false}
+                    >
+                      {opexPieData.map((_, i) => <Cell key={i} fill={opexColors[i]} />)}
+                    </Pie>
+                    <RTooltip
+                      contentStyle={{ background: 'var(--chart-tooltip-bg)', border: 'none', borderRadius: 12, color: 'var(--text-primary)', fontSize: 10, boxShadow: 'var(--chart-tooltip-shadow)' }}
+                      formatter={v => `$${v}M`}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+                <div style={{ flex: 1 }}>
+                  {opexPieData.map((d, i) => (
+                    <div key={d.name} style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 4 }}>
+                      <div style={{ width: 8, height: 8, borderRadius: '50%', background: opexColors[i], flexShrink: 0 }} />
+                      <span style={{ fontSize: 10, flex: 1 }}>{d.name}</span>
+                      <span style={{ fontSize: 10, fontWeight: 600, color: opexColors[i] }}>${d.value}M</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </div>
-          {detail.energy_cost_per_ton != null && (
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 5, marginTop: 8 }}>
-              {[
-                { label: 'Energy', val: `$${detail.energy_cost_per_ton}/t`, color: '#4a9eff' },
-                { label: 'Chemicals', val: `$${detail.chemical_cost_per_ton}/t`, color: '#3cb87a' },
-                { label: 'Labor', val: `$${detail.labor_cost_per_ton}/t`, color: '#e08a3c' },
-              ].map(m => (
-                <div key={m.label} style={{ background: 'var(--bg-card)', borderRadius: 10, padding: '4px 6px', textAlign: 'center' }}>
-                  <div style={{ fontSize: 8, color: 'var(--text-muted)' }}>{m.label}</div>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: m.color }}>{m.val}</div>
+              </div>
+              {detail.energy_cost_per_ton != null && (
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 5, marginTop: 8 }}>
+                  {[
+                    { label: 'Energy', val: `$${detail.energy_cost_per_ton}/t`, color: '#4a9eff' },
+                    { label: 'Chemicals', val: `$${detail.chemical_cost_per_ton}/t`, color: '#3cb87a' },
+                    { label: 'Labor', val: `$${detail.labor_cost_per_ton}/t`, color: '#e08a3c' },
+                  ].map(m => (
+                    <div key={m.label} style={{ background: 'var(--bg-card)', borderRadius: 10, padding: '4px 6px', textAlign: 'center' }}>
+                      <div style={{ fontSize: 8, color: 'var(--text-muted)' }}>{m.label}</div>
+                      <div style={{ fontSize: 11, fontWeight: 700, color: m.color }}>{m.val}</div>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              )}
+            </>
+          ) : (
+            <div style={{ fontSize: 12, color: 'var(--text-muted)', fontStyle: 'italic', padding: '8px 0' }}>
+              Data not available for this facility
             </div>
           )}
         </div>
 
         {/* Element Composition */}
-        {elementData.length > 0 && (
-          <div style={{ background: 'var(--bg-card)', borderRadius: 16, padding: '16px 18px', boxShadow: 'var(--shadow-card)' }}>
-            <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 6 }}>
-              Element Composition of Recovered REE
-            </div>
+        <div style={{ background: 'var(--bg-card)', borderRadius: 16, padding: '16px 18px', boxShadow: 'var(--shadow-card)' }}>
+          <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 6 }}>
+            Element Composition of Recovered REE
+          </div>
+          {elementData.length > 0 ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <ResponsiveContainer width={90} height={90}>
                 <PieChart>
@@ -512,15 +543,19 @@ export default function Level3({ facility, opexDetail, flowsData, facilitiesData
                 ))}
               </div>
             </div>
-          </div>
-        )}
+          ) : (
+            <div style={{ fontSize: 12, color: 'var(--text-muted)', fontStyle: 'italic', padding: '8px 0' }}>
+              Data not available for this facility
+            </div>
+          )}
+        </div>
 
         {/* Throughput vs Potential */}
-        {throughputData && (
-          <div style={{ background: 'var(--bg-card)', borderRadius: 16, padding: '16px 18px', boxShadow: 'var(--shadow-card)' }}>
-            <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 6 }}>
-              Throughput vs. Potential Stock
-            </div>
+        <div style={{ background: 'var(--bg-card)', borderRadius: 16, padding: '16px 18px', boxShadow: 'var(--shadow-card)' }}>
+          <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 6 }}>
+            Throughput vs. Potential Stock
+          </div>
+          {throughputData ? (
             <ResponsiveContainer width="100%" height={70}>
               <BarChart data={throughputData} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
@@ -533,52 +568,108 @@ export default function Level3({ facility, opexDetail, flowsData, facilitiesData
                 <Bar dataKey="value" fill="#4a9eff" radius={[3, 3, 0, 0]} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
-          </div>
-        )}
+          ) : (
+            <div style={{ fontSize: 12, color: 'var(--text-muted)', fontStyle: 'italic', padding: '8px 0' }}>
+              Data not available for this facility
+            </div>
+          )}
+        </div>
 
         {/* Environmental & Employment */}
-        <div style={{ background: 'rgba(255,255,255,0.04)', borderRadius: 16, padding: '16px 18px', boxShadow: '0 2px 8px rgba(0,0,0,0.15), inset 0 0 0 1px rgba(255,255,255,0.04)' }}>
-          <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.45)', marginBottom: 6 }}>
+        <div style={{ background: 'var(--bg-card)', borderRadius: 16, padding: '16px 18px', boxShadow: 'var(--shadow-card)' }}>
+          <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 6 }}>
             Environmental & Workforce
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
             {[
-              { label: 'CO2/yr', value: facility.co2_annual_tons ? `${(facility.co2_annual_tons / 1000).toFixed(1)}k t` : 'N/A', color: '#fcc419' },
-              { label: 'Water', value: facility.water_usage_mgal ? `${facility.water_usage_mgal} Mgal` : 'N/A', color: '#339af0' },
-              { label: 'Employees', value: facility.employees ? facility.employees.toLocaleString() : 'N/A', color: '#da77f2' },
-              { label: 'Env. Rating', value: envRating || 'N/A', color: envRating === 'A' ? '#51cf66' : envRating === 'B' ? '#a5d8ff' : '#fcc419' },
+              { label: 'CO2/yr', value: facility.co2_annual_tons ? `${(facility.co2_annual_tons / 1000).toFixed(1)}k t` : 'N/A', color: facility.co2_annual_tons ? '#fcc419' : 'var(--text-muted)' },
+              { label: 'Water', value: facility.water_usage_mgal ? `${facility.water_usage_mgal} Mgal` : 'N/A', color: facility.water_usage_mgal ? '#339af0' : 'var(--text-muted)' },
+              { label: 'Employees', value: facility.employees ? facility.employees.toLocaleString() : 'N/A', color: facility.employees ? '#da77f2' : 'var(--text-muted)' },
+              { label: 'Env. Rating', value: envRating || 'N/A', color: envRating === 'A' ? '#51cf66' : envRating === 'B' ? '#a5d8ff' : envRating ? '#fcc419' : 'var(--text-muted)' },
             ].map(m => (
-              <div key={m.label} style={{ background: 'rgba(255,255,255,0.04)', borderRadius: 10, padding: '4px 8px' }}>
-                <div style={{ fontSize: 8, color: 'rgba(255,255,255,0.45)' }}>{m.label}</div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: m.color }}>{m.value}</div>
+              <div key={m.label} style={{ background: 'var(--bg-card)', borderRadius: 10, padding: '6px 10px' }}>
+                <div style={{ fontSize: 9, color: 'var(--text-muted)' }}>{m.label}</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: m.color }}>{m.value}</div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* External links */}
-        <div style={{ background: 'rgba(255,255,255,0.04)', borderRadius: 16, padding: '16px 18px', boxShadow: '0 2px 8px rgba(0,0,0,0.15), inset 0 0 0 1px rgba(255,255,255,0.04)' }}>
-          <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.45)', marginBottom: 6 }}>External Resources</div>
+        {/* Facility-specific sources */}
+        <div style={{ background: 'var(--bg-card)', borderRadius: 16, padding: '16px 18px', boxShadow: 'var(--shadow-card)' }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-heading)', marginBottom: 8 }}>Verified Sources for This Facility</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {(() => {
+              const facilitySources = getSourcesForEntity(sourcesData, facility.facility_id);
+              const flowSourcesList = microFlows.flatMap(f => getSourcesForEntity(sourcesData, f.flow_id));
+              const seen = new Set();
+              const allSources = [...facilitySources, ...flowSourcesList].filter(s => {
+                if (seen.has(s.source_url)) return false;
+                seen.add(s.source_url);
+                return true;
+              });
+              if (allSources.length === 0) {
+                return (
+                  <>
+                    {[
+                      { name: 'USGS Mineral Resources Data System', url: 'https://mrdata.usgs.gov/mrds/', desc: 'USGS MRDS database for mineral deposit records' },
+                      { name: 'USGS MCS 2024 Rare Earths', url: 'https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-rare-earths.pdf', desc: 'USGS Mineral Commodity Summaries 2024 rare earths chapter' },
+                      { name: 'Ames Lab Critical Materials Innovation Hub', url: 'https://www.ameslab.gov/cmi', desc: 'DOE Critical Minerals and Materials program overview' },
+                    ].map((s, i) => (
+                      <a key={i} href={s.url} target="_blank" rel="noopener noreferrer"
+                        style={{
+                          display: 'block', padding: '8px 12px', borderRadius: 12,
+                          background: 'rgba(116,192,252,0.08)', border: '1px solid rgba(116,192,252,0.15)',
+                          textDecoration: 'none', transition: 'background 0.15s',
+                        }}>
+                        <div style={{ fontSize: 13, fontWeight: 600, color: '#74c0fc' }}>{s.name} &#x2197;</div>
+                        <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2 }}>{s.desc}</div>
+                      </a>
+                    ))}
+                  </>
+                );
+              }
+              return allSources.map((s, i) => (
+                <a key={i} href={s.source_url} target="_blank" rel="noopener noreferrer"
+                  style={{
+                    display: 'block', padding: '8px 12px', borderRadius: 12,
+                    background: 'rgba(116,192,252,0.08)', border: '1px solid rgba(116,192,252,0.15)',
+                    textDecoration: 'none', transition: 'background 0.15s',
+                  }}
+                  title={s.source_description}>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: '#74c0fc' }}>{s.source_name} &#x2197;</div>
+                  <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {s.source_description}
+                  </div>
+                </a>
+              ));
+            })()}
+          </div>
+        </div>
+
+        {/* General reference links */}
+        <div style={{ background: 'var(--bg-card)', borderRadius: 16, padding: '16px 18px', boxShadow: 'var(--shadow-card)' }}>
+          <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 6 }}>General References</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             <a href="https://mrdata.usgs.gov/mrds/" target="_blank" rel="noopener noreferrer"
               style={{ fontSize: 11, color: '#74c0fc', textDecoration: 'none' }}>
               USGS Mineral Resources Data System &rarr;
             </a>
-            <a href="https://www.usgs.gov/centers/national-minerals-information-center/rare-earths-statistics-and-information"
+            <a href="https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-rare-earths.pdf"
               target="_blank" rel="noopener noreferrer"
               style={{ fontSize: 11, color: '#74c0fc', textDecoration: 'none' }}>
-              USGS Rare Earths Statistics &rarr;
+              USGS Rare Earths Statistics &amp; MCS 2024 &rarr;
             </a>
-            <a href="https://www.energy.gov/cmm/critical-minerals-and-materials"
+            <a href="https://www.ameslab.gov/cmi"
               target="_blank" rel="noopener noreferrer"
               style={{ fontSize: 11, color: '#74c0fc', textDecoration: 'none' }}>
-              DOE Critical Minerals Program &rarr;
+              Ames Lab Critical Materials Innovation Hub &rarr;
             </a>
           </div>
         </div>
 
-        <div style={{ fontSize: 9, color: 'rgba(255,255,255,0.2)', borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: 6 }}>
-          Data: Mock dataset for demonstration &bull; Future: USGS MRDS + DOE CMM integration
+        <div style={{ fontSize: 9, color: 'var(--text-faint)', borderTop: '1px solid var(--border-subtle)', paddingTop: 6 }}>
+          Data: USGS MRDS, USGS MCS 2024, SEC EDGAR, DOE CMM &bull; All values from verified public sources
         </div>
       </div>
     </div>

@@ -1,0 +1,24 @@
+year,state,production_tons_reo,production_type,facility_or_source,notes,source_url,source_description
+2015,US_total,5900,mine_output,N/A,Total US mine production before bankruptcy,https://pubs.usgs.gov/myb/vol1/2015/myb1-2015-raree.pdf,USGS Minerals Yearbook 2015
+2015,CA,5900,mine_output,Mountain Pass (Molycorp),Molycorp filed for Chapter 11 bankruptcy in June; mine idled in Q3,https://pubs.usgs.gov/myb/vol1/2015/myb1-2015-raree.pdf,USGS Minerals Yearbook 2015
+2016,US_total,0,mine_output,N/A,Total US mine production (industry idled),https://pubs.usgs.gov/myb/vol1/2016/myb1-2016-raree.pdf,USGS Minerals Yearbook 2016
+2016,CA,0,mine_output,Mountain Pass,Mine remained on care and maintenance status,https://pubs.usgs.gov/myb/vol1/2016/myb1-2016-raree.pdf,USGS Minerals Yearbook 2016
+2017,US_total,0,mine_output,N/A,Total US mine production (industry idled),https://pubs.usgs.gov/myb/vol1/2017/myb1-2017-raree.pdf,USGS Minerals Yearbook 2017
+2017,CA,0,mine_output,Mountain Pass (MP Materials),Facility acquired by MP Materials; restart preparations began but no output,https://pubs.usgs.gov/myb/vol1/2017/myb1-2017-raree.pdf,USGS Minerals Yearbook 2017
+2018,US_total,14000,mine_output,N/A,Total US mine production,https://pubs.usgs.gov/myb/vol1/2018/myb1-2018-rare-earths.pdf,USGS Minerals Yearbook 2018
+2018,CA,14000,mine_output,Mountain Pass (MP Materials),First sales of REE concentrate following successful restart,https://pubs.usgs.gov/myb/vol1/2018/myb1-2018-rare-earths.pdf,USGS Minerals Yearbook 2018
+2019,US_total,28000,mine_output,N/A,Total US mine production,https://pubs.usgs.gov/myb/vol1/2019/myb1-2019-rare-earths.pdf,USGS Minerals Yearbook 2019
+2019,CA,28000,mine_output,Mountain Pass (MP Materials),Production stabilized; accounts for nearly all US output,https://pubs.usgs.gov/myb/vol1/2019/myb1-2019-rare-earths.pdf,USGS Minerals Yearbook 2019
+2019,GA,N/A,mine_output,Offerman Mineral Sand Plant (Chemours),USGS notes minor byproduct production of monazite concentrates began,https://pubs.usgs.gov/myb/vol1/2019/myb1-2019-rare-earths.pdf,USGS Minerals Yearbook 2019
+2020,US_total,39000,mine_output,N/A,Total US mine production,https://pubs.usgs.gov/periodicals/mcs2022/mcs2022-rare-earths.pdf,USGS Mineral Commodity Summaries 2022
+2020,CA,38500,mine_output,Mountain Pass (MP Materials),Record production achieved by MP Materials,https://mpmaterials.com/images/mediakit/mpmaterials-2024-sustainability-report.pdf,MP Materials Corporate Reports
+2021,US_total,42400,mine_output,N/A,Total US mine production,https://pubs.usgs.gov/periodicals/mcs2023/mcs2023-rare-earths.pdf,USGS Mineral Commodity Summaries 2023
+2021,CA,42400,mine_output,Mountain Pass (MP Materials),Mountain Pass output,https://pubs.usgs.gov/periodicals/mcs2023/mcs2023-rare-earths.pdf,USGS Mineral Commodity Summaries 2023
+2021,UT,N/A,processed_output,White Mesa Mill (Energy Fuels),First year processing monazite into mixed REE carbonate,https://investors.energyfuels.com/,Energy Fuels Investor Releases
+2022,US_total,42500,mine_output,N/A,Total US mine production,https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-rare-earths.pdf,USGS Mineral Commodity Summaries 2024
+2022,CA,42500,mine_output,Mountain Pass (MP Materials),Continued record output,https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-rare-earths.pdf,USGS Mineral Commodity Summaries 2024
+2023,US_total,41600,mine_output,N/A,Total US mine production (revised down from initial 43000 estimate),https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-rare-earths_ver.1.0.pdf,USGS Mineral Commodity Summaries 2025
+2023,CA,41600,mine_output,Mountain Pass (MP Materials),Accounts for essentially 100% of US mine output,https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-rare-earths_ver.1.0.pdf,USGS Mineral Commodity Summaries 2025
+2024,US_total,45000,mine_output,N/A,Estimated US mine production,https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-rare-earths_ver.1.0.pdf,USGS Mineral Commodity Summaries 2025
+2024,CA,45000,mine_output,Mountain Pass (MP Materials),Estimated CA mine production,https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-rare-earths_ver.1.0.pdf,USGS Mineral Commodity Summaries 2025
+2024,UT,47,processed_output,White Mesa Mill (Energy Fuels),Produced Phase 1 separated NdPr and Sm+ carbonate,https://investors.energyfuels.com/,Energy Fuels 2024 10-K / Annual Results

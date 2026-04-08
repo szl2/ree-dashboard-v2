@@ -29,6 +29,7 @@ export default function App() {
   const { data: opexDetail } = useCSVData('facility_opex_detail.csv');
   const { data: valueChainData } = useCSVData('value_chain.csv');
   const { data: importData } = useCSVData('import_sources.csv');
+  const { data: sourcesData } = useCSVData('sources.csv');
 
   const handleStateClick = (abbr) => {
     setSelectedState(abbr);
@@ -143,6 +144,7 @@ export default function App() {
                 valueChainData={valueChainData}
                 importData={importData}
                 timeseriesData={timeseriesData}
+                sourcesData={sourcesData}
                 theme={theme}
               />
             )}
@@ -157,6 +159,7 @@ export default function App() {
                 layers={layers}
                 onFacilityClick={handleFacilityClick}
                 selectedYear={selectedYear}
+                sourcesData={sourcesData}
                 theme={theme}
               />
             )}
@@ -167,6 +170,7 @@ export default function App() {
                 flowsData={flowsData}
                 facilitiesData={facilitiesData}
                 selectedYear={selectedYear}
+                sourcesData={sourcesData}
                 theme={theme}
               />
             )}

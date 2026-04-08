@@ -9,7 +9,7 @@ export function useCSVData(filename) {
   useEffect(() => {
     if (!filename) { setLoading(false); return; }
     setLoading(true);
-    fetch(`/data/${filename}`)
+    fetch(`${import.meta.env.BASE_URL}data/${filename}`)
       .then(r => r.text())
       .then(text => {
         const result = Papa.parse(text, {

@@ -117,13 +117,50 @@ function yearMultiplier(year) {
   return 0.7 + (year - 2019) * 0.06;
 }
 
+function getSourcesForEntity(sourcesData, entityId) {
+  if (!sourcesData || !entityId) return [];
+  return sourcesData.filter(s => s.entity_id === entityId);
+}
+
 export default function Level2({
   stateAbbr, statesData, facilitiesData, flowsData, timeseriesData,
-  facilityFilters, layers, onFacilityClick, selectedYear, theme,
+  facilityFilters, layers, onFacilityClick, selectedYear, sourcesData, theme,
 }) {
   const [hoveredFacility, setHoveredFacility] = useState(null);
   const [hoveredFlow, setHoveredFlow] = useState(null);
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
+  const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
+  const [tooltipHovered, setTooltipHovered] = useState(false);
+  const hideFlowTimeout = React.useRef(null);
+  const hideFacTimeout = React.useRef(null);
+
+  const handleFlowHover = (flow) => {
+    if (flow) {
+      clearTimeout(hideFlowTimeout.current);
+      setHoveredFlow(flow);
+    } else {
+      hideFlowTimeout.current = setTimeout(() => {
+        if (!tooltipHovered) setHoveredFlow(null);
+      }, 300);
+    }
+  };
+  const handleFacHover = (fac) => {
+    if (fac) {
+      clearTimeout(hideFacTimeout.current);
+      setHoveredFacility(fac);
+    } else {
+      hideFacTimeout.current = setTimeout(() => {
+        if (!tooltipHovered) setHoveredFacility(null);
+      }, 300);
+    }
+  };
+
+  React.useEffect(() => {
+    if (!tooltipHovered) {
+      hideFlowTimeout.current = setTimeout(() => setHoveredFlow(null), 300);
+      hideFacTimeout.current = setTimeout(() => setHoveredFacility(null), 300);
+    }
+    return () => { clearTimeout(hideFlowTimeout.current); clearTimeout(hideFacTimeout.current); };
+  }, [tooltipHovered]);
 
   const facilityMap = {};
   (facilitiesData || []).forEach(f => { facilityMap[f.facility_id] = f; });
@@ -212,7 +249,9 @@ export default function Level2({
   return (
     <div
       style={{ flex: 1, display: 'flex', overflow: 'hidden' }}
-      onMouseMove={e => setMouse({ x: e.clientX, y: e.clientY })}
+      onMouseMove={e => {
+        if (!hoveredFlow && !hoveredFacility) setTooltipPos({ x: e.clientX, y: e.clientY });
+      }}
     >
       {/* Map */}
       <div style={{ flex: 1, position: 'relative', background: 'var(--bg-map)' }}>
@@ -267,8 +306,8 @@ export default function Level2({
                     boxShadow: `0 0 8px ${TYPE_COLORS[f.type] || '#8892aa'}44`,
                     position: 'relative',
                   }}
-                  onMouseEnter={() => setHoveredFacility(f)}
-                  onMouseLeave={() => setHoveredFacility(null)}
+                  onMouseEnter={() => handleFacHover(f)}
+                  onMouseLeave={() => handleFacHover(null)}
                   onClick={() => onFacilityClick(f)}
                 >
                   {f.recycling_source && SOURCE_ICONS[f.recycling_source] && (
@@ -322,17 +361,17 @@ export default function Level2({
         </div>
 
         {/* Supply-demand trend overlay */}
-        {stateTimeseries.length > 0 && (
-          <div style={{
-            position: 'absolute', bottom: 16, right: 16,
-            background: 'var(--bg-glass)', borderRadius: 16, border: 'none',
-            boxShadow: 'var(--shadow-glass)',
-            backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
-            padding: '14px 16px', width: 380, zIndex: 10,
-          }}>
-            <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', marginBottom: 6 }}>
-              {stateName} Supply-Demand Trend
-            </div>
+        <div style={{
+          position: 'absolute', bottom: 16, right: 16,
+          background: 'var(--bg-glass)', borderRadius: 16, border: 'none',
+          boxShadow: 'var(--shadow-glass)',
+          backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
+          padding: '14px 16px', width: 380, zIndex: 10,
+        }}>
+          <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', marginBottom: 6 }}>
+            {stateName} Supply-Demand Trend
+          </div>
+          {stateTimeseries.length > 0 ? (
             <ResponsiveContainer width="100%" height={130}>
               <AreaChart data={stateTimeseries} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
@@ -348,22 +387,30 @@ export default function Level2({
                 {layers.recycling !== false && <Area type="monotone" dataKey="recycling_capacity_tons" stroke="#fcc419" fill="none" strokeWidth={1.5} name="Recycl. Cap." />}
               </AreaChart>
             </ResponsiveContainer>
-          </div>
-        )}
+          ) : (
+            <div style={{ fontSize: 11, color: 'var(--text-muted)', fontStyle: 'italic', padding: '20px 0', textAlign: 'center' }}>
+              Supply-demand time series data not available for {stateName}
+            </div>
+          )}
+        </div>
 
-        {/* Flow hover tooltip */}
+        {/* Flow hover tooltip — pinned, interactive */}
         {hoveredFlow && (() => {
           const originFac = facilityMap[hoveredFlow.origin_facility_id];
           const destFac = facilityMap[hoveredFlow.dest_facility_id];
           return (
-            <div style={{
-              position: 'fixed', left: mouse.x + 14, top: mouse.y - 8,
-              background: 'var(--bg-glass-heavy)', border: 'none',
-              borderRadius: 16, backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
-              padding: '10px 14px', fontSize: 12,
-              color: 'var(--text-primary)', pointerEvents: 'none', zIndex: 1000,
-              boxShadow: 'var(--shadow-tooltip)', maxWidth: 320,
-            }}>
+            <div
+              style={{
+                position: 'fixed', left: tooltipPos.x + 14, top: tooltipPos.y - 8,
+                background: 'var(--bg-glass-heavy)', border: 'none',
+                borderRadius: 16, backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
+                padding: '10px 14px', fontSize: 12,
+                color: 'var(--text-primary)', pointerEvents: 'auto', zIndex: 1000,
+                boxShadow: 'var(--shadow-tooltip)', maxWidth: 320,
+              }}
+              onMouseEnter={() => { clearTimeout(hideFlowTimeout.current); setTooltipHovered(true); }}
+              onMouseLeave={() => { setTooltipHovered(false); }}
+            >
               <div style={{ fontWeight: 700, color: 'var(--accent)', marginBottom: 2, fontSize: 11 }}>
                 {originFac?.name || hoveredFlow.origin_facility_id}
               </div>
@@ -383,20 +430,39 @@ export default function Level2({
                   <span style={{ color: 'var(--text-muted)' }}>{k}:</span><span>{v}</span>
                 </div>
               ))}
+              {(() => {
+                const flowSources = getSourcesForEntity(sourcesData, hoveredFlow.flow_id);
+                if (flowSources.length === 0) return null;
+                return (
+                  <div style={{ marginTop: 4, borderTop: '1px solid var(--border-subtle)', paddingTop: 3 }}>
+                    <div style={{ fontSize: 9, color: 'var(--text-muted)', marginBottom: 2 }}>Sources:</div>
+                    {flowSources.map((s, i) => (
+                      <a key={i} href={s.source_url} target="_blank" rel="noopener noreferrer"
+                        style={{ fontSize: 10, color: '#74c0fc', textDecoration: 'none', display: 'block', marginBottom: 2 }}>
+                        {s.source_name} &#x2197;
+                      </a>
+                    ))}
+                  </div>
+                );
+              })()}
             </div>
           );
         })()}
 
-        {/* Facility hover tooltip */}
+        {/* Facility hover tooltip — pinned, interactive */}
         {hoveredFacility && !hoveredFlow && (
-          <div style={{
-            position: 'fixed', left: mouse.x + 14, top: mouse.y - 8,
-            background: 'var(--bg-glass-heavy)', border: 'none',
-            borderRadius: 16, backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
-            padding: '10px 14px', fontSize: 12,
-            color: 'var(--text-primary)', pointerEvents: 'none', zIndex: 1000,
-            boxShadow: 'var(--shadow-tooltip)',
-          }}>
+          <div
+            style={{
+              position: 'fixed', left: tooltipPos.x + 14, top: tooltipPos.y - 8,
+              background: 'var(--bg-glass-heavy)', border: 'none',
+              borderRadius: 16, backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
+              padding: '10px 14px', fontSize: 12,
+              color: 'var(--text-primary)', pointerEvents: 'auto', zIndex: 1000,
+              boxShadow: 'var(--shadow-tooltip)',
+            }}
+            onMouseEnter={() => { clearTimeout(hideFacTimeout.current); setTooltipHovered(true); }}
+            onMouseLeave={() => { setTooltipHovered(false); }}
+          >
             <div style={{ fontWeight: 700, color: 'var(--accent)', marginBottom: 4 }}>
               {hoveredFacility.name}
             </div>
@@ -412,6 +478,21 @@ export default function Level2({
                 <span style={{ color: 'var(--text-muted)' }}>{k}:</span><span>{v}</span>
               </div>
             ))}
+            {(() => {
+              const fSources = getSourcesForEntity(sourcesData, hoveredFacility.facility_id);
+              if (fSources.length === 0) return null;
+              return (
+                <div style={{ marginTop: 4, borderTop: '1px solid var(--border-subtle)', paddingTop: 3 }}>
+                  <div style={{ fontSize: 9, color: 'var(--text-muted)', marginBottom: 2 }}>Sources:</div>
+                  {fSources.slice(0, 2).map((s, i) => (
+                    <a key={i} href={s.source_url} target="_blank" rel="noopener noreferrer"
+                      style={{ fontSize: 10, color: '#74c0fc', textDecoration: 'none', display: 'block', marginBottom: 2 }}>
+                      {s.source_name} &#x2197;
+                    </a>
+                  ))}
+                </div>
+              );
+            })()}
             <div style={{ marginTop: 4, fontSize: 10, color: 'var(--accent)' }}>Click for full details</div>
           </div>
         )}
@@ -430,14 +511,14 @@ export default function Level2({
         {/* State KPI badges — year-aware */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
           {[
-            layers.economic !== false && { label: 'Econ. Value', value: `$${Math.round((stateInfo.total_economic_value_M || 0) * mult).toLocaleString()}M`, color: LAYER_COLORS.economic },
-            layers.production !== false && { label: 'Production', value: `${((yearRow.local_supply_tons || 0) / 1000).toFixed(1)}k t`, color: LAYER_COLORS.production },
-            layers.demand !== false && { label: 'Demand', value: `${((yearRow.total_demand_tons || 0) / 1000).toFixed(1)}k t`, color: LAYER_COLORS.demand },
-            layers.recycling !== false && { label: 'Recycl. Cap.', value: `${((yearRow.recycling_capacity_tons || 0) / 1000).toFixed(1)}k t`, color: LAYER_COLORS.recycling },
-            { label: 'Import Dep.', value: `${stateInfo.import_dependency_pct || 0}%`, color: '#ff6b6b' },
-            { label: 'Policy Score', value: `${stateInfo.policy_incentive_score || 0}/10`, color: '#51cf66' },
-            { label: 'Employment', value: `${(stateInfo.employment || 0).toLocaleString()}`, color: '#da77f2' },
-            layers.demand !== false && { label: 'Imports', value: `${((yearRow.import_tons || 0) / 1000).toFixed(1)}k t`, color: '#ff6b6b' },
+            layers.economic !== false && { label: 'Econ. Value*', value: (stateInfo.total_economic_value_M || 0) > 0 ? `$${Math.round((stateInfo.total_economic_value_M) * mult).toLocaleString()}M` : 'N/A', color: (stateInfo.total_economic_value_M || 0) > 0 ? LAYER_COLORS.economic : 'var(--text-muted)' },
+            layers.production !== false && { label: 'Production', value: (yearRow.local_supply_tons || 0) > 0 ? `${((yearRow.local_supply_tons) / 1000).toFixed(1)}k t` : 'N/A', color: (yearRow.local_supply_tons || 0) > 0 ? LAYER_COLORS.production : 'var(--text-muted)' },
+            layers.demand !== false && { label: 'Demand', value: (yearRow.total_demand_tons || 0) > 0 ? `${((yearRow.total_demand_tons) / 1000).toFixed(1)}k t` : 'N/A', color: (yearRow.total_demand_tons || 0) > 0 ? LAYER_COLORS.demand : 'var(--text-muted)' },
+            layers.recycling !== false && { label: 'Recycl. Cap.', value: (yearRow.recycling_capacity_tons || 0) > 0 ? `${((yearRow.recycling_capacity_tons) / 1000).toFixed(1)}k t` : 'N/A', color: (yearRow.recycling_capacity_tons || 0) > 0 ? LAYER_COLORS.recycling : 'var(--text-muted)' },
+            { label: 'Import Dep.', value: (stateInfo.import_dependency_pct || 0) > 0 ? `${stateInfo.import_dependency_pct}%` : 'N/A', color: (stateInfo.import_dependency_pct || 0) > 0 ? '#ff6b6b' : 'var(--text-muted)' },
+            { label: 'Policy Score', value: (stateInfo.policy_incentive_score || 0) > 0 ? `${stateInfo.policy_incentive_score}/10` : 'N/A', color: (stateInfo.policy_incentive_score || 0) > 0 ? '#51cf66' : 'var(--text-muted)' },
+            { label: 'Employment', value: (stateInfo.employment || 0) > 0 ? `${(stateInfo.employment).toLocaleString()}` : 'N/A', color: (stateInfo.employment || 0) > 0 ? '#da77f2' : 'var(--text-muted)' },
+            layers.demand !== false && { label: 'Imports', value: (yearRow.import_tons || 0) > 0 ? `${((yearRow.import_tons) / 1000).toFixed(1)}k t` : 'N/A', color: (yearRow.import_tons || 0) > 0 ? '#ff6b6b' : 'var(--text-muted)' },
           ].filter(Boolean).map(m => (
             <div key={m.label} style={{ background: 'var(--bg-card)', borderRadius: 14, padding: '10px 14px' }}>
               <div style={{ color: 'var(--text-muted)', fontSize: 9 }}>{m.label}</div>
@@ -481,9 +562,9 @@ export default function Level2({
         </div>
 
         {/* OpEx pie */}
-        {pieData.length > 0 && (
-          <div>
-            <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 4 }}>Cost Breakdown (Recycling + Processing)</div>
+        <div>
+          <div style={{ fontSize: 10, color: 'var(--text-muted)', marginBottom: 4 }}>Cost Breakdown (Recycling + Processing)</div>
+          {pieData.length > 0 ? (
             <ResponsiveContainer width="100%" height={130}>
               <PieChart>
                 <Pie
@@ -502,8 +583,12 @@ export default function Level2({
                 />
               </PieChart>
             </ResponsiveContainer>
-          </div>
-        )}
+          ) : (
+            <div style={{ fontSize: 11, color: 'var(--text-muted)', fontStyle: 'italic', padding: '12px 0', textAlign: 'center' }}>
+              OpEx data not available for this state
+            </div>
+          )}
+        </div>
 
         {/* Environmental footprint — shown when production or recycling layers active */}
         {(layers.production !== false || layers.recycling !== false) && <div style={{ background: 'var(--bg-card)', borderRadius: 14, padding: '12px 16px' }}>
@@ -553,37 +638,91 @@ export default function Level2({
               No facilities for {stateAbbr}
             </div>
           )}
-          {stateFacilities.map(f => (
-            <div
-              key={f.facility_id}
-              style={{
-                background: 'var(--bg-card)', borderRadius: 14, padding: '12px 14px',
-                marginBottom: 5, cursor: 'pointer', border: 'none',
-                boxShadow: 'var(--shadow-card)',
-                transition: 'background 0.15s',
-              }}
-              onClick={() => onFacilityClick(f)}
-              onMouseEnter={e => { e.currentTarget.style.background = 'var(--bg-card-hover)'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'var(--bg-card)'; }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 2 }}>
-                <span style={{ fontSize: 11, fontWeight: 600 }}>{f.name}</span>
-                <span style={{ fontSize: 9, color: TYPE_COLORS[f.type] || '#8892aa', textTransform: 'capitalize' }}>
-                  {f.sub_type ? f.sub_type.replace(/_/g, ' ') : f.type?.replace('_', ' ')}
-                </span>
-              </div>
-              <div style={{ fontSize: 10, color: 'var(--text-muted)', display: 'flex', gap: 6 }}>
-                <span>{f.city}</span>
-                {f.capacity_tons > 0 && <span>&bull; {f.capacity_tons.toLocaleString()}t</span>}
-                {f.employees > 0 && <span>&bull; {f.employees} jobs</span>}
-                {f.environmental_rating && (
-                  <span className={`rating-badge rating-${f.environmental_rating}`} style={{ width: 16, height: 16, fontSize: 9, borderRadius: 3 }}>
-                    {f.environmental_rating}
+          {stateFacilities.map(f => {
+            const fSources = getSourcesForEntity(sourcesData, f.facility_id);
+            return (
+              <div
+                key={f.facility_id}
+                style={{
+                  background: 'var(--bg-card)', borderRadius: 14, padding: '12px 14px',
+                  marginBottom: 5, cursor: 'pointer', border: 'none',
+                  boxShadow: 'var(--shadow-card)',
+                  transition: 'background 0.15s',
+                }}
+                onClick={() => onFacilityClick(f)}
+                onMouseEnter={e => { e.currentTarget.style.background = 'var(--bg-card-hover)'; }}
+                onMouseLeave={e => { e.currentTarget.style.background = 'var(--bg-card)'; }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 2 }}>
+                  <span style={{ fontSize: 11, fontWeight: 600 }}>{f.name}</span>
+                  <span style={{ fontSize: 9, color: TYPE_COLORS[f.type] || '#8892aa', textTransform: 'capitalize' }}>
+                    {f.sub_type ? f.sub_type.replace(/_/g, ' ') : f.type?.replace('_', ' ')}
                   </span>
+                </div>
+                <div style={{ fontSize: 10, color: 'var(--text-muted)', display: 'flex', gap: 6 }}>
+                  <span>{f.city}</span>
+                  {f.capacity_tons > 0 && <span>&bull; {f.capacity_tons.toLocaleString()}t</span>}
+                  {f.employees > 0 && <span>&bull; {f.employees} jobs</span>}
+                  {f.environmental_rating && (
+                    <span className={`rating-badge rating-${f.environmental_rating}`} style={{ width: 16, height: 16, fontSize: 9, borderRadius: 3 }}>
+                      {f.environmental_rating}
+                    </span>
+                  )}
+                </div>
+                {fSources.length > 0 && (
+                  <div style={{ marginTop: 4, display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                    {fSources.map((s, i) => (
+                      <a key={i} href={s.source_url} target="_blank" rel="noopener noreferrer"
+                        onClick={e => e.stopPropagation()}
+                        title={s.source_description}
+                        style={{
+                          display: 'inline-block', padding: '3px 8px', borderRadius: 8, fontSize: 10, fontWeight: 600,
+                          color: '#74c0fc', background: 'rgba(116,192,252,0.1)', border: '1px solid rgba(116,192,252,0.15)',
+                          textDecoration: 'none',
+                        }}>
+                        {s.source_name} &#x2197;
+                      </a>
+                    ))}
+                  </div>
                 )}
               </div>
-            </div>
-          ))}
+            );
+          })}
+        </div>
+
+        {/* Data Sources for this state */}
+        <div style={{ background: 'var(--bg-card)', borderRadius: 14, padding: '14px 16px' }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-heading)', marginBottom: 8 }}>Data Sources</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {(() => {
+              const seen = new Set();
+              const uniqueSources = [];
+              stateFacilities.forEach(f => {
+                getSourcesForEntity(sourcesData, f.facility_id).forEach(s => {
+                  if (!seen.has(s.source_url)) { seen.add(s.source_url); uniqueSources.push(s); }
+                });
+              });
+              scaledFlows.forEach(f => {
+                getSourcesForEntity(sourcesData, f.flow_id).forEach(s => {
+                  if (!seen.has(s.source_url)) { seen.add(s.source_url); uniqueSources.push(s); }
+                });
+              });
+              if (uniqueSources.length === 0) {
+                return <div style={{ fontSize: 11, color: 'var(--text-muted)', fontStyle: 'italic' }}>USGS MRDS, USGS MCS 2024, SEC EDGAR</div>;
+              }
+              return uniqueSources.slice(0, 8).map((s, i) => (
+                <a key={i} href={s.source_url} target="_blank" rel="noopener noreferrer"
+                  title={s.source_description}
+                  style={{
+                    display: 'block', padding: '6px 10px', borderRadius: 10, fontSize: 11, fontWeight: 600,
+                    color: '#74c0fc', background: 'rgba(116,192,252,0.08)', border: '1px solid rgba(116,192,252,0.12)',
+                    textDecoration: 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+                  }}>
+                  &#x1F517; {s.source_name} &#x2197;
+                </a>
+              ));
+            })()}
+          </div>
         </div>
       </div>
     </div>

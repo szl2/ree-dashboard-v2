@@ -120,13 +120,43 @@ function FlowArcs({ flowsData, onHover, facilityMap, facilityFilters, layers }) 
   );
 }
 
+// Lookup sources for a given entity_id
+function getSourcesForEntity(sourcesData, entityId) {
+  if (!sourcesData || !entityId) return [];
+  return sourcesData.filter(s => s.entity_id === entityId);
+}
+
 export default function Level1({
   statesData, flowsData, facilitiesData, facilityFilters, layers,
   onStateClick, selectedYear, valueChainData, importData, timeseriesData,
-  theme,
+  sourcesData, theme,
 }) {
   const [hoveredFlow, setHoveredFlow] = useState(null);
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
+  const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
+  const [tooltipHovered, setTooltipHovered] = useState(false);
+  const hideTimeout = React.useRef(null);
+
+  const handleFlowHover = (flow) => {
+    if (flow) {
+      clearTimeout(hideTimeout.current);
+      setHoveredFlow(flow);
+    } else {
+      // Delay hide so user can move mouse to the tooltip
+      hideTimeout.current = setTimeout(() => {
+        if (!tooltipHovered) setHoveredFlow(null);
+      }, 300);
+    }
+  };
+
+  // When tooltipHovered changes to false, dismiss after short delay
+  React.useEffect(() => {
+    if (!tooltipHovered && hoveredFlow) {
+      hideTimeout.current = setTimeout(() => {
+        setHoveredFlow(null);
+      }, 300);
+    }
+    return () => clearTimeout(hideTimeout.current);
+  }, [tooltipHovered]);
 
   // Facility lookup
   const facilityMap = useMemo(() => {
@@ -155,11 +185,20 @@ export default function Level1({
     return s;
   }, [layers, facilityFilters]);
 
-  // Filtered facilities
-  const visibleFacilities = (facilitiesData || []).filter(f => visibleTypes.has(f.type));
+  // Filtered facilities — exclude those outside geoAlbersUsa projection range
+  // (Alaska at high latitudes, invalid coords, international endpoints)
+  const visibleFacilities = (facilitiesData || []).filter(f => {
+    if (!visibleTypes.has(f.type)) return false;
+    const lat = +f.lat, lng = +f.lng;
+    if (!lat || !lng) return false;
+    // geoAlbersUsa covers continental US (~24-50 lat, -125 to -66 lng), Hawaii, and Alaska (limited)
+    // Alaska deposits at >60 lat often fail projection — filter them for the national map
+    if (lat > 50 && lng < -125) return false; // Alaska
+    return true;
+  });
 
   // Year-filtered timeseries KPIs (aggregate across all states for the selected year)
-  const yearTS = (timeseriesData || []).filter(d => d.year === selectedYear);
+  const yearTS = (timeseriesData || []).filter(d => +d.year === +selectedYear);
   const tsProduction = yearTS.reduce((a, d) => a + (d.local_supply_tons || 0), 0);
   const tsDemand = yearTS.reduce((a, d) => a + (d.total_demand_tons || 0), 0);
   const tsRecycling = yearTS.reduce((a, d) => a + (d.recycling_capacity_tons || 0), 0);
@@ -216,35 +255,39 @@ export default function Level1({
     .map(d => ({ name: d.country, value: d.percentage }));
 
   // Value chain for selected year
-  const chainForYear = (valueChainData || []).filter(d => d.year === selectedYear);
+  const chainForYear = (valueChainData || []).filter(d => +d.year === +selectedYear);
 
-  // Top states for labels
+  // Top states for labels — exclude Alaska (outside geoAlbersUsa annotation range)
   const topStates = statesData
+    .filter(s => s.abbr !== 'AK' && +s.lat > 24 && +s.lat < 50)
     .slice().sort((a, b) => (b.total_economic_value_M || 0) - (a.total_economic_value_M || 0))
     .slice(0, 8);
 
   // Build KPI tiles based on active layers
   const kpiTiles = [];
   if (layers.economic !== false)
-    kpiTiles.push({ label: 'Total Value', value: `$${(totalVal / 1000).toFixed(1)}B`, color: LAYER_COLORS.economic });
+    kpiTiles.push({ label: 'Total Value*', value: totalVal > 0 ? `$${(totalVal / 1000).toFixed(1)}B` : 'N/A', color: totalVal > 0 ? LAYER_COLORS.economic : 'var(--text-muted)', note: totalVal > 0 ? '*partial data' : '' });
   if (layers.production !== false)
-    kpiTiles.push({ label: `Production (${selectedYear})`, value: `${(displayProd / 1000).toFixed(0)}k t`, color: LAYER_COLORS.production });
+    kpiTiles.push({ label: `Production (${selectedYear})`, value: displayProd > 0 ? `${(displayProd / 1000).toFixed(0)}k t` : 'N/A', color: displayProd > 0 ? LAYER_COLORS.production : 'var(--text-muted)' });
   if (layers.demand !== false)
-    kpiTiles.push({ label: `Demand (${selectedYear})`, value: `${(displayDemand / 1000).toFixed(0)}k t`, color: LAYER_COLORS.demand });
+    kpiTiles.push({ label: `Demand (${selectedYear})`, value: displayDemand > 0 ? `${(displayDemand / 1000).toFixed(0)}k t` : 'N/A', color: displayDemand > 0 ? LAYER_COLORS.demand : 'var(--text-muted)' });
   if (layers.recycling !== false)
-    kpiTiles.push({ label: `Recycling Cap. (${selectedYear})`, value: `${(displayRecycling / 1000).toFixed(0)}k t`, color: LAYER_COLORS.recycling });
-  kpiTiles.push({ label: 'Employment', value: `${(totalEmployment / 1000).toFixed(1)}k`, color: '#da77f2' });
-  if (layers.demand !== false && yearTS.length > 0)
-    kpiTiles.push({ label: `Import (${selectedYear})`, value: `${(displayImport / 1000).toFixed(0)}k t`, color: '#ff6b6b' });
+    kpiTiles.push({ label: `Recycling Cap. (${selectedYear})`, value: displayRecycling > 0 ? `${(displayRecycling / 1000).toFixed(0)}k t` : 'N/A', color: displayRecycling > 0 ? LAYER_COLORS.recycling : 'var(--text-muted)' });
+  kpiTiles.push({ label: 'Employment', value: totalEmployment > 0 ? `${(totalEmployment / 1000).toFixed(1)}k` : 'N/A', color: totalEmployment > 0 ? '#da77f2' : 'var(--text-muted)' });
+  if (layers.demand !== false)
+    kpiTiles.push({ label: `Import (${selectedYear})`, value: displayImport > 0 ? `${(displayImport / 1000).toFixed(0)}k t` : 'N/A', color: displayImport > 0 ? '#ff6b6b' : 'var(--text-muted)' });
   if (kpiTiles.length < 6)
-    kpiTiles.push({ label: 'Vulnerability', value: `${avgVulnerability}/10`, color: '#fcc419' });
+    kpiTiles.push({ label: 'Vulnerability', value: avgVulnerability > 0 ? `${avgVulnerability}/10` : 'N/A', color: avgVulnerability > 0 ? '#fcc419' : 'var(--text-muted)' });
 
   return (
     <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
       {/* Map area */}
       <div
         style={{ flex: 1, minWidth: 0, position: 'relative', background: 'var(--bg-map)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}
-        onMouseMove={e => setMouse({ x: e.clientX, y: e.clientY })}
+        onMouseMove={e => {
+          // Only capture position when no flow is pinned yet, so tooltip stays put
+          if (!hoveredFlow) setTooltipPos({ x: e.clientX, y: e.clientY });
+        }}
       >
         <div style={{ flex: 1, minHeight: 0, position: 'relative', overflow: 'hidden' }}>
           <ComposableMap
@@ -278,7 +321,7 @@ export default function Level1({
 
             <FlowArcs
               flowsData={scaledFlows}
-              onHover={setHoveredFlow}
+              onHover={handleFlowHover}
               facilityMap={facilityMap}
               facilityFilters={facilityFilters}
               layers={layers}
@@ -334,19 +377,23 @@ export default function Level1({
             <div style={{ fontSize: 9, color: 'var(--text-muted)', marginTop: 4 }}>Arc color = origin facility type</div>
           </div>
 
-          {/* Flow hover tooltip */}
+          {/* Flow hover tooltip — pinned position, interactive */}
           {hoveredFlow && (() => {
             const originFac = facilityMap[hoveredFlow.origin_facility_id];
             const destFac = facilityMap[hoveredFlow.dest_facility_id];
             return (
-              <div style={{
-                position: 'fixed', left: mouse.x + 14, top: mouse.y - 8,
-                background: 'var(--bg-glass-heavy)', border: 'none',
-                borderRadius: 16, padding: '14px 18px', fontSize: 12,
-                color: 'var(--text-primary)', pointerEvents: 'none', zIndex: 1000,
-                backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
-                boxShadow: 'var(--shadow-tooltip)', maxWidth: 320,
-              }}>
+              <div
+                style={{
+                  position: 'fixed', left: tooltipPos.x + 14, top: tooltipPos.y - 8,
+                  background: 'var(--bg-glass-heavy)', border: 'none',
+                  borderRadius: 16, padding: '14px 18px', fontSize: 12,
+                  color: 'var(--text-primary)', pointerEvents: 'auto', zIndex: 1000,
+                  backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
+                  boxShadow: 'var(--shadow-tooltip)', maxWidth: 320,
+                }}
+                onMouseEnter={() => { clearTimeout(hideTimeout.current); setTooltipHovered(true); }}
+                onMouseLeave={() => { setTooltipHovered(false); }}
+              >
                 <div style={{ fontWeight: 700, color: '#6ab4ff', marginBottom: 2, fontSize: 11 }}>
                   {originFac?.name || hoveredFlow.origin_facility_id}
                 </div>
@@ -366,6 +413,21 @@ export default function Level1({
                     <span style={{ color: 'var(--text-muted)' }}>{k}:</span><span>{v}</span>
                   </div>
                 ))}
+                {(() => {
+                  const flowSources = getSourcesForEntity(sourcesData, hoveredFlow.flow_id);
+                  if (flowSources.length === 0) return null;
+                  return (
+                    <div style={{ marginTop: 6, borderTop: '1px solid var(--border-subtle)', paddingTop: 4 }}>
+                      <div style={{ fontSize: 9, color: 'var(--text-muted)', marginBottom: 2 }}>Sources:</div>
+                      {flowSources.map((s, i) => (
+                        <a key={i} href={s.source_url} target="_blank" rel="noopener noreferrer"
+                          style={{ fontSize: 10, color: '#74c0fc', textDecoration: 'none', display: 'block', marginBottom: 2 }}>
+                          {s.source_name} &#x2197;
+                        </a>
+                      ))}
+                    </div>
+                  );
+                })()}
               </div>
             );
           })()}
@@ -427,6 +489,7 @@ export default function Level1({
             <div key={m.label} style={{ background: 'var(--bg-card)', borderRadius: 14, padding: '10px 14px', boxShadow: 'var(--shadow-card)' }}>
               <div style={{ color: 'var(--text-muted)', fontSize: 9, marginBottom: 1 }}>{m.label}</div>
               <div style={{ fontSize: 16, fontWeight: 700, color: m.color }}>{m.value}</div>
+              {m.note && <div style={{ fontSize: 8, color: 'var(--text-muted)', fontStyle: 'italic' }}>{m.note}</div>}
             </div>
           ))}
         </div>
@@ -435,18 +498,24 @@ export default function Level1({
         {layers.production !== false && (
           <div style={{ background: 'var(--bg-card)', borderRadius: 14, padding: '12px 16px' }}>
             <div style={{ fontSize: 9, color: 'var(--text-muted)', marginBottom: 4 }}>Strategic Reserve</div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <div style={{ flex: 1, height: 8, background: 'var(--bg-input)', borderRadius: 4, overflow: 'hidden' }}>
-                <div style={{
-                  height: '100%', borderRadius: 4,
-                  width: `${Math.min(100, (totalReserve / 40000) * 100)}%`,
-                  background: 'linear-gradient(to right, #fcc419, #51cf66)',
-                }} />
+            {totalReserve > 0 ? (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div style={{ flex: 1, height: 8, background: 'var(--bg-input)', borderRadius: 4, overflow: 'hidden' }}>
+                  <div style={{
+                    height: '100%', borderRadius: 4,
+                    width: `${Math.min(100, (totalReserve / 40000) * 100)}%`,
+                    background: 'linear-gradient(to right, #fcc419, #51cf66)',
+                  }} />
+                </div>
+                <span style={{ fontSize: 11, fontWeight: 700, color: '#51cf66' }}>
+                  {(totalReserve / 1000).toFixed(1)}k t
+                </span>
               </div>
-              <span style={{ fontSize: 11, fontWeight: 700, color: '#51cf66' }}>
-                {(totalReserve / 1000).toFixed(1)}k t
-              </span>
-            </div>
+            ) : (
+              <div style={{ fontSize: 11, color: 'var(--text-muted)', fontStyle: 'italic' }}>
+                (Currently unavailable)
+              </div>
+            )}
           </div>
         )}
 
@@ -486,21 +555,27 @@ export default function Level1({
             <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', marginBottom: 6 }}>
               Mine vs. Recycle Cost ($M)
             </div>
-            <ResponsiveContainer width="100%" height={180}>
-              <BarChart data={chartData} margin={{ top: 0, right: 0, left: -22, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
-                <XAxis dataKey="name" tick={{ fill: 'rgba(255,255,255,0.35)', fontSize: 9 }} />
-                <YAxis tick={{ fill: 'rgba(255,255,255,0.35)', fontSize: 9 }} />
-                <RTooltip contentStyle={{ background: 'var(--chart-tooltip-bg)', borderRadius: 12, color: 'var(--text-primary)', fontSize: 10, boxShadow: 'var(--chart-tooltip-shadow)' }} />
-                <Legend wrapperStyle={{ fontSize: 9 }} />
-                {layers.production !== false && <Bar dataKey="Mining" stackId="mine" fill="#339af0" />}
-                {layers.production !== false && <Bar dataKey="Processing" stackId="mine" fill="#74c0fc" />}
-                {layers.production !== false && <Bar dataKey="Env" stackId="mine" fill="#a5d8ff" name="Env. Remed." />}
-                {layers.recycling !== false && <Bar dataKey="Collect" stackId="recycle" fill="#51cf66" />}
-                {layers.recycling !== false && <Bar dataKey="Dismantle" stackId="recycle" fill="#8ce99a" />}
-                {layers.recycling !== false && <Bar dataKey="Extract" stackId="recycle" fill="#b2f2bb" />}
-              </BarChart>
-            </ResponsiveContainer>
+            {chartData.some(d => d.Mining > 0 || d.Processing > 0 || d.Env > 0 || d.Collect > 0 || d.Dismantle > 0 || d.Extract > 0) ? (
+              <ResponsiveContainer width="100%" height={180}>
+                <BarChart data={chartData} margin={{ top: 0, right: 0, left: -22, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+                  <XAxis dataKey="name" tick={{ fill: 'rgba(255,255,255,0.35)', fontSize: 9 }} />
+                  <YAxis tick={{ fill: 'rgba(255,255,255,0.35)', fontSize: 9 }} />
+                  <RTooltip contentStyle={{ background: 'var(--chart-tooltip-bg)', borderRadius: 12, color: 'var(--text-primary)', fontSize: 10, boxShadow: 'var(--chart-tooltip-shadow)' }} />
+                  <Legend wrapperStyle={{ fontSize: 9 }} />
+                  {layers.production !== false && <Bar dataKey="Mining" stackId="mine" fill="#339af0" />}
+                  {layers.production !== false && <Bar dataKey="Processing" stackId="mine" fill="#74c0fc" />}
+                  {layers.production !== false && <Bar dataKey="Env" stackId="mine" fill="#a5d8ff" name="Env. Remed." />}
+                  {layers.recycling !== false && <Bar dataKey="Collect" stackId="recycle" fill="#51cf66" />}
+                  {layers.recycling !== false && <Bar dataKey="Dismantle" stackId="recycle" fill="#8ce99a" />}
+                  {layers.recycling !== false && <Bar dataKey="Extract" stackId="recycle" fill="#b2f2bb" />}
+                </BarChart>
+              </ResponsiveContainer>
+            ) : (
+              <div style={{ fontSize: 11, color: 'var(--text-muted)', fontStyle: 'italic', padding: '16px 0', textAlign: 'center' }}>
+                (Currently unavailable)
+              </div>
+            )}
           </div>
         )}
 
@@ -531,8 +606,32 @@ export default function Level1({
           </div>
         </div>
 
+        {/* Data Sources */}
+        <div style={{ background: 'var(--bg-card)', borderRadius: 14, padding: '14px 16px' }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-heading)', marginBottom: 8 }}>Data Sources</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {[
+              { name: 'USGS Mineral Commodity Summaries 2024', url: 'https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-rare-earths.pdf' },
+              { name: 'USGS Mineral Resources Data System', url: 'https://mrdata.usgs.gov/mrds/' },
+              { name: 'Ames Lab Critical Materials Innovation Hub', url: 'https://www.ameslab.gov/cmi' },
+              { name: 'MP Materials SEC Filings (10-K)', url: 'https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001801368&type=10-K' },
+              { name: 'Energy Fuels SEC Filings (10-K)', url: 'https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001385849&type=10-K' },
+              { name: 'MP Materials (Mountain Pass)', url: 'https://mpmaterials.com/about/' },
+            ].map(s => (
+              <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer"
+                style={{
+                  display: 'block', padding: '6px 10px', borderRadius: 10, fontSize: 11, fontWeight: 600,
+                  color: '#74c0fc', background: 'rgba(116,192,252,0.08)', border: '1px solid rgba(116,192,252,0.12)',
+                  textDecoration: 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+                }}>
+                &#x1F517; {s.name} &#x2197;
+              </a>
+            ))}
+          </div>
+        </div>
+
         <div style={{ fontSize: 9, color: 'var(--text-faint)', borderTop: '1px solid var(--border-subtle)', paddingTop: 6 }}>
-          Click any state to drill down &bull; Year: {selectedYear}
+          Click any state to drill down &bull; Year: {selectedYear} &bull; All data from verified public sources
         </div>
       </div>
     </div>

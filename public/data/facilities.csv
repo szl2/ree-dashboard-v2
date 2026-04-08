@@ -1,56 +1,81 @@
 facility_id,name,state,city,lat,lng,type,sub_type,recycling_source,capacity_tons,conversion_rate,opex_energy_M,opex_chemicals_M,opex_labor_M,status,year_established,notes,technology,employees,co2_annual_tons,water_usage_mgal,environmental_rating,federal_permit_status
-F001,Mountain Pass Mine,CA,Mountain Pass,35.478,-115.533,mine,,,18000,0.82,12.4,3.2,8.6,active,1952,Primary US REE mine — largest domestic source,Open-pit mining with flotation,620,8400,42,B,approved
-F002,Nevada Rare Earth Processing,NV,Reno,39.529,-119.814,processing,,,14000,0.78,9.8,6.4,7.2,active,2018,Solvent extraction and ion exchange,SX-EW hydrometallurgy,380,6200,35,B,approved
-F003,Wyoming REE Extraction,WY,Casper,42.866,-106.313,mine,,,11000,0.75,10.2,2.8,6.4,active,2019,High-grade monazite deposit,Underground longwall mining,340,7100,38,C,approved
-F004,Detroit E-Waste Recovery,MI,Detroit,42.331,-83.046,recycling,,e_waste,6500,0.85,4.2,3.8,5.1,active,2020,Hydrometallurgy wet chemical extraction,Acid leaching + solvent extraction,220,2800,12,A,approved
-F005,Lansing Industrial Recycling,MI,Lansing,42.732,-84.556,recycling,,industrial_scrap,4200,0.72,2.8,2.4,3.6,active,2021,Processing NdFeB grinding swarf,Hydrogen decrepitation,160,1800,8,A,approved
-F006,Grand Rapids Magnet Reuse,MI,Grand Rapids,42.963,-85.670,recycling,,magnet_reuse,3100,0.68,1.9,2.1,2.8,active,2022,Direct magnet-to-magnet recycling,HDDR grain boundary diffusion,120,1200,5,A,approved
-F007,Ford EV Factory,MI,Detroit,42.378,-83.098,factory,ev_motor,,0,0,3.2,1.8,12.4,active,2019,Major EV demand center — F-150 Lightning,EV powertrain assembly,2800,12000,18,B,approved
-F008,GM Battery Plant,MI,Lansing,42.798,-84.578,factory,ev_motor,,0,0,2.8,1.6,10.8,active,2020,Ultium platform REE magnets,Battery cell + motor assembly,2200,9800,15,B,approved
-F009,California Processing Hub,CA,Barstow,34.899,-117.017,processing,,,16000,0.80,11.2,7.1,8.4,active,2017,Centralized REE separation facility,Multi-stage SX with saponification,420,7800,40,B,approved
-F010,Texas Recycling Center,TX,Houston,29.760,-95.369,recycling,,e_waste,5800,0.79,3.6,3.2,4.8,active,2021,Gulf Coast e-waste processing hub,Pyrometallurgy + hydromet hybrid,190,3200,14,B,approved
-F011,Montana Mine Alpha,MT,Billings,45.783,-108.502,mine,,,9000,0.71,8.4,2.2,5.2,active,2020,Carbonatite-hosted REE deposit,Open-pit with gravity separation,280,6800,36,C,approved
-F012,Idaho Processing Facility,ID,Boise,43.615,-116.202,processing,,,7500,0.74,6.8,4.8,5.6,active,2022,REE concentrate upgrading,Caustic crack + acid dissolution,210,4800,28,B,approved
-F013,Ohio E-Waste Plant,OH,Columbus,39.961,-82.999,recycling,,e_waste,4800,0.77,2.9,2.6,4.1,active,2021,Midwest e-waste collection hub,Automated disassembly + leaching,170,2200,10,A,approved
-F014,Pennsylvania REE Recovery,PA,Pittsburgh,40.440,-79.996,recycling,,industrial_scrap,3900,0.70,2.4,2.2,3.4,active,2022,Steel mill slag REE recovery,Selective acid leaching,140,1600,7,A,approved
-F015,Arizona Rare Earth Mine,AZ,Kingman,35.189,-114.053,mine,,,8500,0.73,7.6,2.0,4.8,active,2021,Alkaline igneous REE deposit,Open-pit bench mining,260,6400,42,C,approved
-F016,Texas Wind Turbine Plant,TX,Corpus Christi,27.800,-97.396,factory,wind_turbine,,0,0,2.4,1.2,8.6,active,2020,Offshore wind generator manufacturing,Direct-drive PM generator assembly,1800,8200,12,B,approved
-F017,Texas Processing Center,TX,Midland,31.997,-102.077,processing,,,8200,0.76,7.2,5.4,6.1,active,2019,Permian Basin REE from oil byproducts,Ion exchange chromatography,240,5400,30,B,approved
-F018,Colorado REE Mine,CO,Gunnison,38.546,-106.925,mine,,,6800,0.70,6.2,1.8,4.2,active,2022,Thorium-bearing monazite sands,Alluvial placer mining,200,5200,32,C,pending
-F019,Washington Recycling Hub,WA,Tacoma,47.253,-122.444,recycling,,e_waste,5200,0.81,3.4,3.0,4.4,active,2021,Pacific NW e-waste consolidation,Electrochemical extraction,180,2400,11,A,approved
-F020,Utah Rare Earth Mine,UT,Moab,38.573,-109.549,mine,,,7200,0.72,6.8,2.0,4.6,active,2020,Sandstone-hosted ion-adsorption REE,In-situ leaching,240,5600,34,C,approved
-F021,New Mexico Processing,NM,Albuquerque,35.084,-106.651,processing,,,5800,0.75,5.2,3.8,4.2,active,2022,DOE-funded pilot separation plant,Membrane solvent extraction,180,3800,22,B,approved
-F022,Georgia Recycling Center,GA,Savannah,32.081,-81.091,recycling,,magnet_reuse,3600,0.66,2.2,1.8,3.0,active,2022,Port city magnet recovery,Mechanical demagnetization + HDDR,130,1400,6,B,approved
-F023,Florida Phosphate REE,FL,Lakeland,28.039,-81.950,mine,,,5400,0.62,5.8,2.4,3.8,active,2021,REE from phosphogypsum waste stacks,Acid leach of phosphogypsum,200,4200,28,C,pending
-F024,Illinois EV Assembly,IL,Normal,40.510,-88.990,factory,ev_motor,,0,0,2.6,1.4,9.2,active,2021,Rivian EV production requiring REE magnets,EV motor + battery pack assembly,3200,10500,14,B,approved
-F025,North Carolina Processing,NC,Charlotte,35.227,-80.843,processing,,,4600,0.73,4.2,3.2,3.8,active,2023,Southeast REE refining center,Continuous ion exchange,160,3200,18,B,approved
-F026,Minnesota Industrial Recycling,MN,Minneapolis,44.977,-93.265,recycling,,industrial_scrap,3200,0.69,2.0,1.6,2.8,active,2022,Wind turbine scrap magnet recovery,Thermal demagnetization + melt spinning,110,1200,5,A,approved
-F027,Indiana EV Plant,IN,Kokomo,40.486,-86.133,factory,ev_motor,,0,0,2.2,1.2,8.8,active,2022,Stellantis REE motor production,PM synchronous motor assembly,2600,9200,13,B,approved
-F028,New York E-Waste Recovery,NY,Syracuse,43.048,-76.147,recycling,,e_waste,4400,0.74,2.8,2.4,3.6,active,2022,Northeast e-waste consolidation,Bioleaching + solvent extraction,150,1800,8,A,approved
-F029,South Carolina Recycling,SC,Greenville,34.852,-82.394,recycling,,industrial_scrap,2800,0.67,1.8,1.4,2.4,active,2023,Automotive catalyst REE recovery,Selective precipitation,100,1000,4,B,approved
-F030,Virginia Processing,VA,Richmond,37.541,-77.436,processing,,,3800,0.71,3.4,2.8,3.2,active,2023,Defense supply chain REE separation,Centrifugal contactor SX,140,2800,16,B,approved
-F031,Tennessee Recycling,TN,Knoxville,35.960,-83.921,recycling,,e_waste,3400,0.71,2.2,1.8,2.8,active,2023,Oak Ridge Lab spin-off technology,Electroslag remelting + extraction,120,1400,6,A,approved
-F032,Missouri Mine,MO,Rolla,37.951,-91.771,mine,,,4800,0.68,4.8,1.6,3.4,active,2023,Lead belt REE co-production,Underground room-and-pillar,180,4000,24,C,approved
-F033,Michigan Processing Hub,MI,Ann Arbor,42.281,-83.749,processing,,,5600,0.76,4.8,3.6,4.4,active,2023,University-industry REE separation,Ligand-assisted SX,200,3400,18,B,approved
-F034,California Wind Farm Demand,CA,Palm Springs,33.830,-116.545,factory,wind_turbine,,0,0,1.8,0.8,6.2,active,2018,Wind turbine PM generator demand,Direct-drive wind turbine assembly,1200,5400,8,B,approved
-F035,Nevada Recycling Pilot,NV,Las Vegas,36.169,-115.140,recycling,,magnet_reuse,2400,0.64,1.6,1.2,2.0,active,2023,DOE Critical Materials Institute pilot,Electrochemical magnet recycling,90,800,3,A,approved
-F036,Samsung Semiconductor Fab,TX,Austin,30.267,-97.743,factory,semiconductor,,0,0,3.8,1.8,14.2,active,2022,REE polishing compounds for wafer fabrication,EUV lithography + CMP processing,4500,12800,18,B,approved
-F037,Intel Chip Fabrication,AZ,Chandler,33.303,-111.841,factory,semiconductor,,0,0,4.0,2.0,16.4,active,2020,Cerium oxide CMP slurry for chip polishing,Advanced node semiconductor fab,5200,14200,20,B,approved
-F038,TSMC Arizona Fab,AZ,Phoenix,33.448,-112.074,factory,semiconductor,,0,0,3.6,1.6,12.8,active,2023,REE-based photoresist and polishing materials,5nm and 3nm process node fab,3800,11600,16,C,approved
-F039,Raytheon Defense Systems,AZ,Tucson,32.222,-110.975,factory,defense,,0,0,2.8,1.4,10.6,active,2018,Nd and Sm magnets in precision guidance systems,Missile guidance + radar assembly,3200,9400,12,B,approved
-F040,Lockheed Martin Missiles,FL,Orlando,28.538,-81.379,factory,defense,,0,0,3.2,1.6,13.2,active,2016,REE magnets in fire control and targeting systems,Advanced weapons systems assembly,4100,11200,14,B,approved
-F041,GE Wind Turbine Assembly,NY,Schenectady,42.814,-73.940,factory,wind_turbine,,0,0,2.2,1.0,8.4,active,2019,NdFeB permanent magnets for wind generators,Direct-drive PM wind generator line,1600,6800,10,B,approved
-F042,Apple Electronics Assembly,CA,Cupertino,37.323,-122.032,factory,electronics,,0,0,3.4,1.2,18.0,active,2017,REE in speakers and haptic engines,Consumer electronics final assembly,6000,9600,8,B,approved
-F043,Tesla Gigafactory,NV,Sparks,39.538,-119.743,factory,ev_motor,,0,0,3.8,1.8,17.6,active,2016,NdFeB motors and REE battery components,EV motor + battery gigascale production,7500,14800,19,C,approved
-F044,Siemens Medical MRI,PA,Malvern,40.036,-75.514,factory,medical,,0,0,2.0,0.8,8.2,active,2019,Nd and Gd in MRI superconducting magnets,MRI scanner manufacturing + testing,1800,5800,7,B,approved
-F045,Corning Glass Works,NY,Corning,42.143,-77.055,factory,glass_ceramics,,0,0,2.4,1.2,9.0,active,2015,La and Ce oxides in specialty optical glass,Precision glass melting + fiber draw,2200,7200,12,B,approved
-F046,BASF Catalyst Plant,TX,Pasadena,29.691,-95.209,factory,catalyst,,0,0,2.2,1.8,7.4,active,2017,Ce and La in automotive catalytic converters,Washcoat preparation + catalyst coating,1400,6200,9,C,approved
-F047,Northrop Grumman Aerospace,CA,Palmdale,34.579,-118.117,factory,defense,,0,0,3.0,1.4,12.0,active,2015,Sm-Co magnets in satellite and aircraft systems,Aerospace systems integration,3600,10400,14,B,approved
-F048,Vestas Wind Blades,CO,Brighton,39.987,-104.820,factory,wind_turbine,,0,0,1.8,0.6,6.4,active,2020,NdFeB magnets for onshore wind turbines,Wind turbine blade + nacelle assembly,1200,5200,8,B,approved
-F049,Panasonic EV Battery,KS,De Soto,38.940,-94.968,factory,ev_motor,,0,0,3.2,1.4,13.0,active,2023,La-Ni hydrogen storage and REE motor magnets,EV battery cell + module production,4000,11000,15,C,approved
-F050,Micron Semiconductor,ID,Boise,43.618,-116.215,factory,semiconductor,,0,0,3.4,1.6,11.2,active,2019,CeO2 CMP slurry for DRAM fabrication,Memory chip fabrication + packaging,3400,10200,14,B,approved
-F051,BAE Systems Defense,NH,Nashua,42.766,-71.468,factory,defense,,0,0,2.6,1.2,9.8,active,2017,Sm-Co and Nd magnets in electronic warfare,Defense electronics + EW systems,2800,8600,10,B,approved
-F052,LG Energy EV Battery,OH,Holland,41.621,-83.713,factory,ev_motor,,0,0,2.8,1.2,10.4,active,2022,NdFeB in EV traction motor magnets,EV battery cell + motor assembly,3200,9800,13,B,approved
-F053,Qualcomm Chip Design Lab,CA,San Diego,32.716,-117.161,factory,semiconductor,,0,0,2.4,1.0,9.6,active,2018,REE dopants in RF semiconductor devices,RF chip prototyping + small-batch fab,2600,7800,10,B,approved
-F054,GE Healthcare Imaging,WI,Waukesha,43.012,-88.231,factory,medical,,0,0,2.2,1.0,8.6,active,2020,Gd contrast agents and Nd MRI magnets,Medical imaging device assembly,1900,6400,9,B,approved
-F055,Catalent Pharma REE,IN,Bloomington,39.165,-86.526,factory,catalyst,,0,0,1.5,0.5,6.0,active,2021,Ce and Y oxide catalysts for pharma synthesis,Catalyst formulation + pelletizing,800,4000,5,B,approved
+MRDS-10088847,Moclips Placer,WA,,47.240060,-124.217950,mine,,,0,0,0,0,0,active,,REE TH CR AU AG PGE_PT FE TI_M ZR,,0,0,0,,
+MRDS-10232444,Moclips Placer,WA,,47.244490,-123.880470,mine,,,0,0,0,0,0,active,,REE CR AU PGE_PT V,,0,0,0,,
+MRDS-10003217,Boulder Creek Placer,AK,,65.607030,-167.985650,mine,,,0,0,0,0,0,active,,SN W REE,,0,0,0,,
+MRDS-10009505,Boulder Creek,AK,,65.615920,-167.986760,mine,,,0,0,0,0,0,active,,W NB U TA REE SN,,0,0,0,,
+MRDS-10009509,Brooks Mountain,AK,,65.515940,-167.153410,mine,,,0,0,0,0,0,active,,W SB BE BI CU U PB REE AG SN ZN ABR_C F,,0,0,0,,
+MRDS-10308724,Boulder Creek,AK,,65.611250,-167.983430,mine,,,0,0,0,0,0,planned,,SN W REE REE,,0,0,0,,
+MRDS-10047362,NBMG Sample Site 2242,CA,,41.246270,-118.544330,mine,,,0,0,0,0,0,active,,CU AG AU BA REE,,0,0,0,,
+MRDS-10222379,Quinn River,CA,,41.411780,-118.479900,mine,,,0,0,0,0,0,active,,REE,,0,0,0,,
+MRDS-10041675,Happy Hill Claims,WA,,48.445390,-119.651720,mine,,,0,0,0,0,0,active,,U TH REE,,0,0,0,,
+MRDS-10002561,Uranium 3 (in Selawik Hills),AK,,66.131370,-160.660340,mine,,,0,0,0,0,0,planned,,TH U NB REE_Y,,0,0,0,,
+MRDS-10009562,Clear Creek Tributary,AK,,64.382680,-162.336540,mine,,,0,0,0,0,0,active,,W NB U REE SN,,0,0,0,,
+MRDS-10090686,Kwinivk River,AK,,64.732680,-162.369920,mine,,,0,0,0,0,0,active,,W CU REE,,0,0,0,,
+MRDS-10208662,Vulcan Creek,AK,,64.936860,-162.172170,mine,,,0,0,0,0,0,planned,,AU NB REE W U,,0,0,0,,
+MRDS-10308266,Clear Creek,AK,,64.838360,-162.304260,mine,,,0,0,0,0,0,active,,REE U,,0,0,0,,
+MRDS-10308267,Unnamed (tributary to Clear Creek),AK,,64.894360,-162.187270,mine,,,0,0,0,0,0,active,,REE U,,0,0,0,,
+MRDS-10309014,Kwiniuk River,AK,,64.728350,-162.359250,mine,,,0,0,0,0,0,active,,CU REE W,,0,0,0,,
+MRDS-10309015,Unnamed (tributary to Clear Creek),AK,,64.881360,-162.246270,mine,,,0,0,0,0,0,active,,REE SN U W,,0,0,0,,
+MRDS-10165904,White Cross Prospect,CA,,35.812780,-118.081710,mine,,,0,0,0,0,0,planned,,FLD REE,,0,0,0,,
+MRDS-10131870,Locality 77,WA,,48.773420,-120.972310,mine,,,0,0,0,0,0,active,,AU AS BE REE ZN,,0,0,0,,
+MRDS-10130885,Mary Jane Claims,WA,,48.583150,-118.326120,mine,,,0,0,0,0,0,inactive,,U REE TH,,0,0,0,,
+MRDS-10125074,Lucky Susan No 1 Prospect,CA,,37.834330,-118.340940,mine,,,0,0,0,0,0,active,,TH REE,,0,0,0,,
+MRDS-10155500,Wilmont Bar Placer,WA,,48.048150,-118.289210,mine,,,0,0,0,0,0,inactive,,AU REE TH,,0,0,0,,
+MRDS-10277485,Happy Hill,WA,,48.442330,-119.652560,mine,,,0,0,0,0,0,active,,U REE TH,,0,0,0,,
+MRDS-10222999,Carson City Monazite-Bearing Placer,CA,,39.166600,-119.703800,mine,,,0,0,0,0,0,planned,,REE CR AU FE ZR,,0,0,0,,
+MRDS-10156765,O Toole Mountain,WA,,48.814850,-117.888920,mine,,,0,0,0,0,0,active,,U REE,,0,0,0,,
+MRDS-10041139,Wilmont Bar,WA,,48.048740,-118.282500,mine,,,0,0,0,0,0,planned,,AU REE TH,,0,0,0,,
+MRDS-10055909,Wilmont Bar Placer,WA,,48.048460,-118.272780,mine,,,0,0,0,0,0,active,,AU REE TH,,0,0,0,,
+MRDS-10285091,Reo Prospect,CA,,37.193850,-117.610920,mine,,,0,0,0,0,0,active,,REE,,0,0,0,,
+MRDS-10001772,Tobin Creek,AK,,67.529730,-148.303290,mine,,,0,0,0,0,0,active,,AU PB REE W,,0,0,0,,
+MRDS-10002981,Ruth Creek Placer,AK,,65.521340,-148.543320,mine,,,0,0,0,0,0,active,,AU W HG CR SB REE,,0,0,0,,
+MRDS-10002985,Lucky Creek (also known as Goodluck Creek),AK,,65.551610,-148.424980,mine,,,0,0,0,0,0,inactive,,AU CR HG REE SN,,0,0,0,,
+MRDS-10009573,Ruth Creek,AK,,65.524670,-148.528040,mine,,,0,0,0,0,0,active,,W SB CR AU HG REE,,0,0,0,,
+MRDS-10307332,St. Marys Creek (Gulch),AK,,67.519730,-148.213280,mine,,,0,0,0,0,0,inactive,,AU AS CU MO PB REE SB TH TI U W,,0,0,0,,
+MRDS-10188931,Bossard Nos. 1-24,CA,,34.301420,-117.144770,mine,,,0,0,0,0,0,planned,,AU BE REE,,0,0,0,,
+MRDS-10009153,Columbite Mine,ID,,44.016550,-115.917630,mine,,,0,0,0,0,0,active,,NB TA REE U,,0,0,0,,
+MRDS-10011555,Upper Grimes Cr. Monazite Deposit,ID,,43.925440,-115.877350,mine,,,0,0,0,0,0,active,,REE AU,,0,0,0,,
+MRDS-10022748,"Old Boston Nos. 1, 3 and 4",ID,,43.884080,-115.898460,mine,,,0,0,0,0,0,active,,AU ZR REE TI FE,,0,0,0,,
+MRDS-10022749,Friday,ID,,43.930440,-115.967630,mine,,,0,0,0,0,0,active,,ZR AU REE FE,,0,0,0,,
+MRDS-10022750,Merry Christmas Nos 1 and 2,ID,,43.930710,-115.968180,mine,,,0,0,0,0,0,active,,AU REE FE ZR,,0,0,0,,
+MRDS-10022751,Leary and Leary No. 2,ID,,43.947380,-115.936760,mine,,,0,0,0,0,0,active,,AU ZR REE FE,,0,0,0,,
+MRDS-10105709,Vaught - Columbite Mine,ID,,44.012940,-115.922900,mine,,,0,0,0,0,0,inactive,,NB MIC REE U FLD SIL,,0,0,0,,
+MRDS-10168087,Mirandeborde Prospects,ID,,44.043480,-115.930160,mine,,,0,0,0,0,0,active,,REE MIC NB,,0,0,0,,
+MRDS-10289611,"Mica Dome Nos.1,2",ID,,44.033780,-115.914560,mine,,,0,0,0,0,0,planned,,REE,,0,0,0,,
+MRDS-10071154,Pigtail Creek Placer,ID,,44.097990,-114.748730,mine,,,0,0,0,0,0,inactive,,AU REE TI ZR ABR_G FE U,,0,0,0,,
+MRDS-10093488,Feather River Placer,ID,,43.688480,-115.292040,mine,,,0,0,0,0,0,inactive,,REE ABR_G AU FE AG TI ZR,,0,0,0,,
+MRDS-10093556,Martin Creek Placer,ID,,44.135190,-114.728730,mine,,,0,0,0,0,0,active,,TI U TH REE,,0,0,0,,
+MRDS-10093574,The Meadows Placer,ID,,44.130490,-114.725630,mine,,,0,0,0,0,0,planned,,AU REE ZR TI ABR_G FE,,0,0,0,,
+MRDS-10045082,Frenchman and Eyraud Claims,CA,,41.162110,-117.272070,mine,,,0,0,0,0,0,active,,W FE CA MN BA V ZN MO NI SN B REE ZR MG,,0,0,0,,
+MRDS-10067317,Unknown,CA,,35.500000,-115.500840,mine,,,0,0,0,0,0,active,,REE BA,,0,0,0,,
+MRDS-10140943,Ray-Welch-Willmore Prospects,CA,,35.455000,-115.509740,mine,,,0,0,0,0,0,planned,,REE,,0,0,0,,
+PROC-001,Mountain Pass Rare Earth Mine and Processing Facility,CA,Mountain Pass,35.474,-115.534,processing,,,45455,0.88,18.5,12.3,22.1,active,2017,"Mixed REE concentrate, NdPr oxide. Only active US REE mine ~43000t REO concentrate 2023. Stage II oxide separation online 2023-2024. Originally opened 1952 (Molycorp); MP Materials acquired 2017.","Beneficiation, roasting, leaching, solvent extraction",380,85000,320,B,approved
+PROC-002,Independence / 10X Magnet Manufacturing Campus,TX,Fort Worth / Northlake,33.078,-97.262,processing,,,10000,0,0,0,0,under_construction,2024,"NdPr metal, NdFeB alloy flake, Sintered NdFeB magnets. DOE LPO $656M loan commitment.","Metallization, alloy strip casting, sintering, Grain Boundary Diffusion (GBD)",0,0,0,,pending
+PROC-003,White Mesa Mill,UT,Blanding,37.536,-109.479,processing,,,6000,0.85,4.2,3.8,5.6,active,1980,"Mixed REE carbonate, Separated NdPr, Tb, and Dy oxides. Originally 1980 uranium mill; REE processing began 2021. Processing monazite from Chemours GA.","Acid leaching, solvent extraction (from monazite)",230,12000,85,B,approved
+PROC-004,Round Top Heavy Rare Earth Project,TX,Sierra Blanca,31.176,-105.352,processing,,,0,0,0,0,0,planned,2028,"Separated heavy rare earth oxides (HREE). Contains 16 of 17 rare earth elements. PEA completed.","Heap leaching, Continuous Ion Exchange (CIX)",0,0,0,,pending
+PROC-005,Stillwater Magnet Manufacturing Facility,OK,Stillwater,36.115,-97.058,processing,,,5000,0,0,0,0,under_construction,2026,"Sintered NdFeB magnets. Part of USA Rare Earth domestic magnet supply chain. DOE support.","Sintered magnet manufacturing",0,0,0,,pending
+PROC-006,Louisiana Strategic Metals Complex (SMC),LA,Alexandria,31.311,-92.445,processing,,,2500,0,0,0,0,under_construction,2026,"Separated rare earth oxides (TREO). Chemours RapidSX technology.","RapidSX (Accelerated Solvent Extraction)",0,0,0,,pending
+PROC-007,Upton Demonstration Plant,WY,Upton,44.104,-104.619,processing,,,10,0,0,0,0,pilot,2026,"High-purity separated NdPr oxide. Ucore Rare Metals demonstration facility.","Proprietary hydrometallurgy and separation",15,0,0,,pending
+PROC-008,San Marcos Manufacturing Facility,TX,San Marcos,29.883,-97.941,processing,,,2000,0.92,1.8,1.2,2.4,active,2014,"Sintered NdFeB permanent magnets. Noveon Magnetics (formerly Urban Mining Co est. 2014). 150,000+ sq ft facility. $290M+ total private funding incl. $215M Series C (Jan 2026).","EcoFlux recycling, Sintering, Grain Boundary Engineering",79,3500,12,A,approved
+PROC-009,Seadrift Heavy Rare Earths Facility,TX,Seadrift,28.398,-96.711,processing,,,0,0,0,0,0,under_construction,2025,"Separated heavy rare earth oxides (Dy, Tb). Ucore Rare Metals.","Solvent extraction",0,0,0,,pending
+FAC-001,Factory ZERO Detroit-Hamtramck Assembly Center,MI,Detroit,42.381,-83.045,factory,ev_motor,,0,0,0,0,0,active,2021,"Ultium EV traction motors. GM $2.2B investment. Produces Hummer EV, Silverado EV, Cruise Origin. Uses NdFeB permanent magnet motors.",,2200,0,0,,
+FAC-002,Rouge Electric Vehicle Center,MI,Dearborn,42.306,-83.161,factory,ev_motor,,0,0,0,0,0,active,2021,"F-150 Lightning traction motors. Ford $950M investment. ~150,000 unit/yr target capacity. Part of Rouge complex (est. 1927).",,600,0,0,,
+FAC-003,Gigafactory Texas,TX,Austin,30.222,-97.617,factory,ev_motor,,0,0,0,0,0,active,2022,"Model Y and Cybertruck traction motors. Tesla $10B+ investment. Targeting 500,000+ vehicles/yr at full buildout.",,20000,0,0,,
+FAC-004,Rivian Normal Factory,IL,Normal,40.514,-89.043,factory,ev_motor,,0,0,0,0,0,active,2021,"Enduro drive unit EV motors. Former Mitsubishi plant. R1T, R1S, Amazon EDV production.",,7500,0,0,,
+FAC-005,GE Vernova Pensacola Manufacturing Facility,FL,Pensacola,30.54,-87.215,factory,wind_turbine,,0,0,0,0,0,active,1960,"Wind turbine nacelles & generators. One of GE's largest turbine facilities. Uses NdFeB in direct-drive generators.",,1800,0,0,,
+FAC-006,GE Vernova Schenectady Plant,NY,Schenectady,42.814,-73.953,factory,wind_turbine,,0,0,0,0,0,active,1886,"Onshore wind turbine assembly. Historic GE headquarters campus. R&D and manufacturing.",,4000,0,0,,
+FAC-007,Vestas Brighton Nacelles Factory,CO,Brighton,39.992,-104.838,factory,wind_turbine,,0,0,0,0,0,active,2010,"V163 wind turbine nacelles & hubs. Vestas' primary US nacelle factory. 1400+ MW annual capacity.",,1100,0,0,,
+FAC-008,Missiles and Fire Control (MFC),TX,Grand Prairie,32.748,-96.978,factory,defense,,0,0,0,0,0,active,1942,"Guidance systems and actuators for defense platforms. JDAM, GMLRS, PAC-3, THAAD. Uses SmCo and NdFeB magnets in precision actuators.",,8000,0,0,,
+FAC-009,Raytheon Tucson Plant,AZ,Tucson,32.062,-110.957,factory,defense,,0,0,0,0,0,active,1951,"Patriot missile sensors and guidance electronics. Raytheon Missiles & Defense HQ. Uses REE in radar, sensors, seekers.",,13000,0,0,,
+FAC-010,Curtis Bay Works,MD,Baltimore,39.215,-76.578,factory,catalyst,,0,0,0,0,0,active,1954,"Fluid catalytic cracking (FCC) catalysts. W.R. Grace & Co. Uses La and Ce oxides. Supplies ~30% of global FCC catalyst market.",,600,0,0,,
+FAC-011,BASF Savannah Plant,GA,Savannah,32.069,-81.054,factory,catalyst,,0,0,0,0,0,active,1990,"Fluid catalytic cracking (FCC) catalysts and co-catalysts. Major REE consumer for petroleum refining catalysts.",,450,0,0,,
+FAC-012,CMP Slurry Manufacturing Facility (Assumed),IL,Aurora,41.761,-88.32,factory,semiconductor,,0,0,0,0,0,active,2002,"Cerium oxide-based CMP slurries for wafer polishing. Entegris (formerly CMC Materials). Critical for semiconductor fab.",,350,0,0,,
+RECYC-001,San Marcos Manufacturing Facility,TX,San Marcos,29.883,-97.941,recycling,,magnet_reuse,2000,0.92,1.8,1.2,2.4,active,2020,"NdFeB magnet alloy, Sintered NdFeB magnets. Noveon Magnetics (formerly Urban Mining Co). First commercial US magnet recycler. Target 10,000 t/yr at full buildout. Key customers: ABB, Nidec, LG Electronics.","EcoFlux (direct magnet-to-magnet recycling), grain boundary diffusion",79,3500,12,A,approved
+RECYC-002,McBee Hub (Alligator Industrial Park),SC,McBee,34.468,-80.256,recycling,,magnet_reuse,2000,0,0,0,0,planned,2028,"Mixed rare earth oxide (MREO). Cyclic Materials $82M+ investment. $75M Series C (Jan 2026). Total equity $162M+. 2,000t magnet input expandable to 6,000t/yr; 600t/yr MREO output expandable to 1,800t/yr. Partner: VACUUMSCHMELZE (VAC) Sumter SC.","Hydrometallurgical REE extraction",90,0,0,,pending
+RECYC-003,Cyclic Materials Arizona Spoke,AZ,Mesa,33.415,-111.831,recycling,,magnet_reuse,25000,0,0,0,0,active,2026,"Magnet feedstock (shipped to Hubs). Cyclic Materials $20M+ investment. 25,000t/yr end-of-life magnet-bearing components input. Commercial operations early 2026. MagCycle proprietary separation.","MagCycle (mechanical separation of permanent magnets from end-of-life products)",30,0,0,,
+RECYC-004,HyProMag USA / ILS Williston Preprocessing,SC,Williston,33.399,-81.424,recycling,,magnet_reuse,0,0,0,0,0,active,2026,"NdFeB magnet recovery. HyProMag USA (Mkango 79.4% / CoTec 20.6%) + ILS partnership. Inserma system: 60,000+ HDDs/week. Commissioned March 2026. EXIM Bank $92M letter of interest.","Inserma robotics-assisted sensor separation, Hydrogen Decrepitation",25,0,0,,
+RECYC-005,HyProMag USA Texas Hub,TX,Denton County,33.15,-97.05,recycling,,magnet_reuse,960,0,0,0,0,planned,2027,"NdFeB magnet alloy. HyProMag USA (not ReElement). 128,000 sq ft Ironhead Commerce Center. 750t/yr recycled sintered NdFeB + 807t/yr co-products = 1,557t/yr total. 40-year design life. EXIM Bank $92M LOI.","Hydrogen Processing of Magnet Scrap (HPMS) - three HPMS vessels",95,0,0,,pending
+RECYC-006,Momentum Technologies HQ and Demo Plant,TX,Carrollton,32.953,-96.89,recycling,,magnet_reuse,200,0,0,0,0,pilot,2024,"Separated Nd, Pr, Dy, Tb oxides to 98-99% purity. Momentum Technologies (ORNL tech license). Total raised ~$20.1M. DOE TCF 2018. DLA funding 2020. Commercial Ohio facility planned. CEO testified before House Natural Resources Committee 2025-2026.","Membrane Solvent Extraction (MSX) - compact membrane reactors replacing conventional SX",17,0,0,,
+RECYC-007,TdVib / Critical Materials Recycling,IA,Boone,42.06,-93.88,recycling,,magnet_reuse,0,0,0,0,0,pilot,2022,"Separated Nd/Pr oxide, Sm/Co oxide. TdVib LLC / Critical Materials Recycling Inc (CMR, est. 2021). Brand: REECCycling. Leaching efficiency 90% at facility scale. DOE STTR Phase I $200K (2020); STTR Phase IIB $1.15M; American-Made Challenges $500K+$100K lab access (Oct 2024).","Acid-Free Dissolution Recycling (ADR) (copper-based solution, no acids)",15,0,0,,
+RECYC-008,INL Critical Materials / E-RECOV,ID,Idaho Falls,43.535,-112.07,recycling,,e_waste,0,0,0,0,0,research,2014,"Recovered rare earth elements. Idaho National Laboratory. 7+ years R&D. Uses 75% fewer chemicals and 75% less energy than traditional processes. >90% metal recovery rate. TechConnect National Innovation Award. Dedicated ISU/INL facility dedicated Aug 2025.","E-RECOV (Electrochemistry at room temperature), Biohydrometallurgy",50,0,0,,
+RECYC-009,Critical Materials Innovation Hub (CMI Ames),IA,Ames,42.026,-93.648,recycling,,magnet_reuse,0,0,0,0,0,research,2013,"High-purity RE elements. Ames National Lab CMI Hub. DOE Energy Innovation Hub. 9 national labs, 12+ universities, 30+ industry partners. 400+ students/postdocs. Phase I (2013-18) ~$120M; Phase II (2018-23) ~$135M; Phase III (2023-28) up to $150M. Total ~$300M federal. ADR tech won 2025 R&D 100 Gold Award.","Acid-Free Dissolution Recycling, Hydrometallurgy",80,0,0,,
