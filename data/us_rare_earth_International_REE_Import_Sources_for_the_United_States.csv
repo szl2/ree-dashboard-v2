@@ -1,0 +1,9 @@
+country,product_type,tons_2019,tons_2020,tons_2021,tons_2022,tons_2023,percentage_of_total,trend,source_url,source_description
+"World (Total All Sources)","compounds",12200,6510,7690,10700,8800,"100%","fluctuating","https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-rare-earths.pdf","USGS Mineral Commodity Summaries 2024 (Table: Imports)"
+"World (Total All Sources)","alloys (ferrocerium/pyrophoric)",330,270,330,396,300,"100%","stable","https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-rare-earths.pdf","USGS Mineral Commodity Summaries 2024 (Table: Imports)"
+"World (Total All Sources)","metals (RE metals, scandium, yttrium)",627,363,580,487,580,"100%","stable","https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-rare-earths.pdf","USGS Mineral Commodity Summaries 2024 (Table: Imports)"
+"China","all_compounds_and_metals",N/A,N/A,N/A,N/A,N/A,"74%","stable","https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-rare-earths.pdf","USGS Mineral Commodity Summaries 2024 (Import Sources 2019-2022)"
+"Estonia","all_compounds_and_metals",N/A,N/A,N/A,N/A,N/A,"5%","stable","https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-rare-earths.pdf","USGS Mineral Commodity Summaries 2024 (Import Sources 2019-2022)"
+"Malaysia","all_compounds_and_metals",N/A,N/A,N/A,N/A,N/A,"4%","stable","https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-rare-earths.pdf","USGS Mineral Commodity Summaries 2024 (Import Sources 2019-2022)"
+"Japan","all_compounds_and_metals",N/A,N/A,N/A,N/A,N/A,"4%","stable","https://pubs.usgs.gov/periodicals/mcs2024/mcs2024-rare-earths.pdf","USGS Mineral Commodity Summaries 2024 (Import Sources 2019-2022)"
+"China","permanent_magnets (sintered NdFeB)",N/A,N/A,N/A,N/A,N/A,"75%+ (Est.)","increasing","https://www.federalregister.gov/documents/2023/02/14/2023-03078/publication-of-a-report-on-the-effect-of-imports-of-neodymium-iron-boron-ndfeb-permanent-magnets-on","Department of Commerce Section 232 Investigation (NdFeB Magnets)"

@@ -1,0 +1,12 @@
+facility_id,element_Nd_pct,element_Dy_pct,element_Pr_pct,element_La_pct,element_Ce_pct,element_other_pct,throughput_potential_tons,processed_tonnage,overall_yield_pct,energy_cost_per_ton,chemical_cost_per_ton,labor_cost_per_ton,technology,environmental_rating
+PROC-001,12.0,0.03,4.34,33.2,49.1,1.33,2100000,45000,0,0,0,0,"Beneficiation, roasting, leaching, solvent extraction",
+DEP-Bear_Lodge,15.9,0.28,4.96,28.3,46.7,3.8599999999999994,540000,0,0,0,0,0,Carbonatite,
+PROC-001,6.7,7.7,2.1,5.5,15.5,62.5,330000,0,0,0,0,0,Rhyolite,
+PROC-001,7.2,6.2,1.8,5.5,13.9,65.4,35000,0,0,0,0,0,Peralkaline Granite / Vein,
+MRDS-10093556,14.5,0.2,5.1,27.5,50.1,2.6,1000000,0,0,0,0,0,Carbonatite,
+DEP-Pea_Ridge,19.0,1.0,5.0,22.0,44.0,9.0,60000,0,0,0,0,0,Iron oxide-apatite (IOA) breccia,
+DEP-La_Paz,15.6,3.0,4.1,17.5,36.3,23.5,130000,0,0,0,0,0,Alkaline intrusion / skarn,
+DEP-Lemhi_Pass,0,0,0,0,0,0,0,0,0,0,0,0,Thorium-REE veins,
+MRDS-10093556,0,0,0,0,0,0,0,0,0,0,0,0,Placer / Vein,
+DEP-Music_Vall,0,0,0,0,0,0,0,0,0,0,0,0,Placer / Metamorphic,
+DEP-Wicheeda,14.0,0.0,4.5,31.0,49.0,1.5,500000,0,0,0,0,0,Carbonatite,

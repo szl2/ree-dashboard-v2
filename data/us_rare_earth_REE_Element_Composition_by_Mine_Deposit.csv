@@ -1,0 +1,12 @@
+deposit_name,location,deposit_type,total_reo_grade_pct,element_La_pct,element_Ce_pct,element_Pr_pct,element_Nd_pct,element_Sm_pct,element_Eu_pct,element_Gd_pct,element_Tb_pct,element_Dy_pct,element_Y_pct,element_other_pct,total_resource_tons,annual_production_tons,source_url,source_description
+"Mountain Pass","San Bernardino County, CA","Carbonatite",8.00,33.20,49.10,4.34,12.00,0.79,0.12,0.17,0.02,0.03,0.09,0.14,2100000,45000,"https://investors.mpmaterials.com/","MP Materials S-K 1300 Technical Report Summary"
+"Bear Lodge (Bull Hill)","Crook County, WY","Carbonatite",3.05,28.30,46.70,4.96,15.90,1.69,0.35,0.88,0.07,0.28,0.69,0.18,540000,N/A,"https://www.rareelementresources.com/","Rare Element Resources NI 43-101 Technical Report"
+"Round Top Mountain","Hudspeth County, TX","Rhyolite",0.06,5.50,15.50,2.10,6.70,3.00,0.10,4.50,1.00,7.70,43.10,10.80,330000,N/A,"https://www.usare.com/","USA Rare Earth Preliminary Economic Assessment (PEA)"
+"Bokan Mountain (Dotson)","Prince of Wales Island, AK","Peralkaline Granite / Vein",0.60,5.50,13.90,1.80,7.20,2.30,0.10,3.50,0.80,6.20,39.80,18.90,35000,N/A,"https://ucore.com/","Ucore Rare Metals NI 43-101 PEA"
+"Elk Creek","Johnson County, NE","Carbonatite",0.69,27.50,50.10,5.10,14.50,1.30,0.30,0.60,0.06,0.20,0.34,0.00,1000000,N/A,"https://www.niocorp.com/","NioCorp Developments Feasibility Study"
+"Pea Ridge","Washington County, MO","Iron oxide-apatite (IOA) breccia",12.00,22.00,44.00,5.00,19.00,3.00,0.50,1.50,0.20,1.00,3.30,0.50,60000,N/A,"https://pubs.usgs.gov/pp/1802/","USGS Professional Paper 1802"
+"La Paz","La Paz County, AZ","Alkaline intrusion / skarn",0.04,17.50,36.30,4.10,15.60,3.10,0.70,2.90,0.50,3.00,14.10,2.20,130000,N/A,"https://americanrareearths.com.au/","American Rare Earths JORC Resource Estimate"
+"Lemhi Pass District","Lemhi County, ID / Beaverhead, MT","Thorium-REE veins",1.00,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,"https://pubs.usgs.gov/circ/1454/","USGS Circular 1454 (Variable distributions by vein)"
+"Diamond Creek","Caribou County, ID","Placer / Vein",N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,"https://mrdata.usgs.gov/","USGS Mineral Resources Data System (MRDS)"
+"Music Valley","Riverside County, CA","Placer / Metamorphic",N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,"https://pubs.usgs.gov/circ/1454/","USGS Circular 1454"
+"Wicheeda","Prince George, BC","Carbonatite",1.80,31.00,49.00,4.50,14.00,1.00,0.20,0.20,0.00,0.00,0.10,0.00,500000,N/A,"https://defensemetals.com/","Defense Metals NI 43-101 PEA (Canada Comparison)"
